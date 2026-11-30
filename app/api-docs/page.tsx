@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ApiExplorer from "./ApiExplorer";
 
 export const metadata: Metadata = {
-  title: "开放 API 文档与在线调试",
-  description: "热点速览 Orz News 开放 API 文档。无需 API Key，可在线调用热榜、搜索、趋势分析、关键词云和热点总结接口。",
+  title: "开放 API 与 MCP 接入文档",
+  description: "热点速览 Orz News 的 REST API 与 MCP 接入文档，提供热榜、搜索、跨平台分析和热点总结。",
   alternates: { canonical: "/api-docs" },
   openGraph: {
     title: "开放 API 文档与在线调试｜热点速览 Orz News",

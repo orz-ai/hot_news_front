@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { historyNavLabel } from '@/lib/history-i18n';
 import { TrendingItem } from '../types';
 import { searchTrendingItems } from '../utils/api';
 import { usePlatformI18n } from '@/lib/platform-i18n';
@@ -24,6 +25,7 @@ export default function Header({ onSettingsClick }: HeaderProps) {
   const lastScrollY = useRef(0);
   const t = useTranslations('header');
   const common = useTranslations('common');
+  const locale = useLocale();
   const { getPlatformInfoByCode, getPlatformShortName } = usePlatformI18n();
 
   useEffect(() => {
@@ -118,6 +120,7 @@ export default function Header({ onSettingsClick }: HeaderProps) {
   const navItems = [
     { href: '/', label: common('home') },
     { href: '/all', label: common('allPlatforms') },
+    { href: '/history', label: historyNavLabel(locale) },
     { href: '/api-docs', label: common('apiDocs') },
     { href: '/about', label: common('about') }
   ];
@@ -156,7 +159,7 @@ export default function Header({ onSettingsClick }: HeaderProps) {
           </div>
 
           <nav className="hidden md:flex flex-1 justify-center" aria-label={t('mainNav')}>
-            <div className="relative inline-flex bg-gray-50/80 dark:bg-gray-800/40 rounded-2xl p-1.5 backdrop-blur-sm border border-gray-100 dark:border-gray-700/50 shadow-inner">
+            <div className="relative inline-flex p-1.5">
               <div className="flex items-center">
                 {navItems.map((item) => {
                   const active = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
@@ -165,7 +168,7 @@ export default function Header({ onSettingsClick }: HeaderProps) {
                       key={item.href}
                       href={item.href}
                       className={`flex items-center px-5 py-2.5 rounded-xl font-medium transition-colors duration-200 relative z-10 mx-1 ${active
-                        ? 'bg-white dark:bg-gray-700 text-primary-600 dark:text-primary-400 border border-primary-500/20 dark:border-primary-400/20'
+                        ? 'text-primary-600 dark:text-primary-400'
                         : 'text-gray-700 dark:text-gray-200'
                         }`}
                       aria-current={active ? 'page' : undefined}
@@ -280,8 +283,8 @@ export default function Header({ onSettingsClick }: HeaderProps) {
                   key={item.href}
                   href={item.href}
                   className={`flex flex-col items-center py-2 px-1 rounded-lg text-[10px] font-medium transition-all duration-300 ${active
-                    ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 border border-primary-500/20 dark:border-primary-400/20'
-                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 border border-transparent'
+                    ? 'text-primary-600 dark:text-primary-400'
+                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800'
                     }`}
                   aria-current={active ? 'page' : undefined}
                 >

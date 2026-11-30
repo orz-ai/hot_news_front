@@ -5,6 +5,7 @@ import { PUBLIC_API_ORIGIN, PUBLIC_ENDPOINTS, PublicEndpoint } from "../../lib/p
 import ApiIntro from "./ApiIntro";
 import EndpointSidebar from "./EndpointSidebar";
 import ApiRequestPanel from "./ApiRequestPanel";
+import McpDocs from "./McpDocs";
 
 function initialValues(endpoint: PublicEndpoint) {
   return Object.fromEntries(endpoint.parameters.map((item) => [item.name, item.defaultValue || ""]));
@@ -82,6 +83,8 @@ export default function ApiExplorer() {
   return (
     <div className="py-8 md:py-12">
       <ApiIntro />
+      <McpDocs />
+      <h2 id="rest-api" className="mb-4 scroll-mt-24 text-xl font-bold text-gray-900 dark:text-white">REST API 在线调试</h2>
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
         <EndpointSidebar groups={groups} selectedId={endpoint.id} onSelect={selectEndpoint} />
         <ApiRequestPanel

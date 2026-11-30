@@ -10,6 +10,7 @@ export default function ApiIntro() {
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={`${PUBLIC_API_ORIGIN}/api/v1/docs`} target="_blank" rel="noreferrer" className="rounded-xl bg-primary-600 px-5 py-3 text-sm font-medium text-white hover:bg-primary-700">Swagger 文档</a>
           <a href={`${PUBLIC_API_ORIGIN}/api/v1/openapi.json`} target="_blank" rel="noreferrer" className="rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-700 hover:border-primary-300 hover:text-primary-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">OpenAPI JSON</a>
+          <a href="#mcp" className="rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-medium text-gray-700 hover:border-primary-300 hover:text-primary-600 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">MCP 接入文档</a>
         </div>
       </section>
 

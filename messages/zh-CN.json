@@ -471,6 +471,8 @@
       "hotBadge": "热门",
       "empty": "暂无跨平台热点数据",
       "platformCount": "{count}个平台",
+      "heatIndex": "热度指数 {value}",
+      "heatIndexHelp": "按各平台站内排名计算：每个平台贡献 100 ÷ 排名，汇总后得到指数，并非原始热度。",
       "similarity": "相似度 {value}%",
       "loadingTitle": "正在分析跨平台热点",
       "loadingDesc": "我们正在对多个平台的热点数据进行交叉分析，请稍候..."

@@ -8,6 +8,7 @@ import { PlatformInfo, TrendingItem as TrendingItemType } from '../types';
 import { fetchMultiPlatformData } from '../utils/api';
 import LoadingSpinner from './LoadingSpinner';
 import LocalTime from './LocalTime';
+import RankBadge from './RankBadge';
 
 interface PlatformCardProps {
   platform: PlatformInfo;
@@ -17,7 +18,7 @@ interface PlatformCardProps {
 }
 
 export default function PlatformCard({ platform, index, trendingItems: propTrendingItems, maxItems = 10 }: PlatformCardProps) {
-  const [trendingItems, setTrendingItems] = useState<TrendingItemType[]>([]);
+  const [trendingItems, setTrendingItems] = useState<TrendingItemType[]>(() => propTrendingItems?.slice(0, maxItems) ?? []);
   const [loading, setLoading] = useState(propTrendingItems ? false : true);
   const t = useTranslations('platformCard');
 
@@ -53,7 +54,7 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="bg-white dark:bg-gray-800 rounded-xl shadow-card overflow-hidden h-full min-h-[440px] border border-gray-100 dark:border-gray-700 transform hover:-translate-y-1 hover:shadow-elevated transition-all duration-300"
+      className="bg-white dark:bg-gray-800 rounded-xl shadow-card overflow-hidden h-[440px] border border-gray-100 dark:border-gray-700 transform hover:-translate-y-1 hover:shadow-elevated transition-all duration-300"
     >
       <div className="h-full flex flex-col">
         <div className="px-6 pt-6 pb-0 flex-1 min-h-0 flex flex-col">
@@ -95,7 +96,7 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
   );
 }
 
-function HotItem({ item, rank, platformColor = '#3b76ea' }: { item: TrendingItemType; rank: number; platformColor?: string; }) {
+export function HotItem({ item, rank, platformColor = '#3b76ea' }: { item: TrendingItemType; rank: string | number; platformColor?: string; }) {
   const t = useTranslations('platformCard');
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const titleTextRef = useRef<HTMLSpanElement>(null);
@@ -131,19 +132,9 @@ function HotItem({ item, rank, platformColor = '#3b76ea' }: { item: TrendingItem
     return null;
   }
 
-  const getRankStyles = () => {
-    let styles = { bgColor: `${platformColor}15`, textColor: platformColor, animation: '', shadow: '' };
-    if (rank === 1) styles = { bgColor: '#FF4D4F', textColor: 'white', animation: 'animate-pulse', shadow: 'shadow-md shadow-red-500/30' };
-    else if (rank === 2) styles = { bgColor: '#FF7A45', textColor: 'white', animation: 'animate-pulse', shadow: 'shadow-sm shadow-orange-500/20' };
-    else if (rank === 3) styles = { bgColor: '#FFA940', textColor: 'white', animation: 'animate-pulse', shadow: 'shadow-sm shadow-yellow-500/20' };
-    return styles;
-  };
-
-  const rankStyles = getRankStyles();
-
-  return (
-    <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group hover:bg-gray-50 dark:hover:bg-gray-750 px-2 py-1 rounded-lg transition-colors">
-      <div className={`flex-shrink-0 w-5 h-5 flex items-center justify-center rounded text-[10px] font-medium ${rankStyles.animation} ${rankStyles.shadow}`} style={{ backgroundColor: rankStyles.bgColor, color: rankStyles.textColor }}>{rank}</div>
+  const content = (
+    <>
+      <RankBadge rank={rank} color={platformColor} />
       <div ref={titleContainerRef} className="flex-grow min-w-0 overflow-hidden">
         <h4 className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors whitespace-nowrap">
           <span
@@ -155,6 +146,8 @@ function HotItem({ item, rank, platformColor = '#3b76ea' }: { item: TrendingItem
           </span>
         </h4>
       </div>
-    </a>
+    </>
   );
+  const className = 'flex items-center gap-2 group hover:bg-gray-50 dark:hover:bg-gray-750 px-2 py-1 rounded-lg transition-colors';
+  return item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer" className={className}>{content}</a> : <div className={className}>{content}</div>;
 }

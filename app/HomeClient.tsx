@@ -584,8 +584,10 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
                     {t('crossPlatform.platformCount', { count: topic.platforms_count })}
                   </span>
                   {topic.heat > 0 && (
-                    <span className="text-xs bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 px-2.5 py-1 rounded-full">
-                      {common('heat', { value: formatCompactNumber(topic.heat) })}
+                    <span title={topic.heat_method === 'rank_index_v1' ? t('crossPlatform.heatIndexHelp') : undefined} className="text-xs bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 px-2.5 py-1 rounded-full">
+                      {topic.heat_method === 'rank_index_v1'
+                        ? t('crossPlatform.heatIndex', { value: formatCompactNumber(topic.heat) })
+                        : common('heat', { value: formatCompactNumber(topic.heat) })}
                     </span>
                   )}
                 </div>

@@ -1,10 +1,12 @@
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { historyNavLabel } from '@/lib/history-i18n';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const t = useTranslations('footer');
   const common = useTranslations('common');
+  const locale = useLocale();
 
   return (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 py-8" role="contentinfo" aria-label={t('aria')}>
@@ -26,6 +28,11 @@ export default function Footer() {
               <li>
                 <Link href="/all" className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 text-sm transition-colors">
                   {common('allPlatforms')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/history" className="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 text-sm transition-colors">
+                  {historyNavLabel(locale)}
                 </Link>
               </li>
               <li>

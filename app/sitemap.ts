@@ -18,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'hourly',
     },
     {
+      url: `${SITE_URL}/history`,
+      lastModified,
+      changeFrequency: 'daily',
+    },
+    {
       url: `${SITE_URL}/about`,
       changeFrequency: 'monthly',
     },

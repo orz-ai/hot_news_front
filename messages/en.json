@@ -471,6 +471,8 @@
       "hotBadge": "Hot",
       "empty": "No cross-platform trending data available",
       "platformCount": "{count} platforms",
+      "heatIndex": "Heat index {value}",
+      "heatIndexHelp": "Sum of 100 divided by the rank on each platform; this is an index, not raw heat.",
       "similarity": "Similarity {value}%",
       "loadingTitle": "Analyzing cross-platform trends",
       "loadingDesc": "We are comparing trend data across multiple platforms. Please wait..."

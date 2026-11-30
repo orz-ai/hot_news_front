@@ -23,7 +23,6 @@ interface FeaturedNews {
   excerpt: string;
   link: string;
   hotScore: number;
-  trendingTrend: "up" | "down" | "stable";
 }
 
 const FEATURED_PLATFORMS: PlatformType[] = ['weibo', 'zhihu', 'baidu', 'bilibili', '36kr'];
@@ -87,12 +86,6 @@ export default function HeroSwiper() {
       : `来源：${platformName}，点击查看原始内容。`;
   };
 
-  const determineTrend = (score: number): 'up' | 'down' | 'stable' => {
-    if (score >= 90) return 'up';
-    if (score >= 70) return 'stable';
-    return 'down';
-  };
-
   const getFallbackNews = (): FeaturedNews[] => [
     {
       id: 'fallback-1',
@@ -103,7 +96,6 @@ export default function HeroSwiper() {
       excerpt: t('fallback.one.excerpt'),
       link: '#',
       hotScore: 85,
-      trendingTrend: 'stable',
     },
     {
       id: 'fallback-2',
@@ -114,7 +106,6 @@ export default function HeroSwiper() {
       excerpt: t('fallback.two.excerpt'),
       link: '#',
       hotScore: 80,
-      trendingTrend: 'up',
     },
     {
       id: 'fallback-3',
@@ -125,7 +116,6 @@ export default function HeroSwiper() {
       excerpt: t('fallback.three.excerpt'),
       link: '#',
       hotScore: 75,
-      trendingTrend: 'stable',
     },
   ];
 
@@ -155,7 +145,6 @@ export default function HeroSwiper() {
                 excerpt: generateExcerpt(item, getPlatformShortName(platform as PlatformType)),
                 link: item.url || '#',
                 hotScore: Math.round(Math.min(score, 99.9) * 10) / 10,
-                trendingTrend: determineTrend(score),
               });
             });
           }
@@ -181,20 +170,9 @@ export default function HeroSwiper() {
 
   const getCategoryColor = (categoryId: keyof typeof CATEGORY_COLOR_MAP) => CATEGORY_COLOR_MAP[categoryId] || CATEGORY_COLOR_MAP.general;
 
-  const getTrendIcon = (trend: 'up' | 'down' | 'stable') => {
-    switch (trend) {
-      case 'up':
-        return '📈';
-      case 'down':
-        return '📉';
-      default:
-        return '➡️';
-    }
-  };
-
   if (isLoading) {
     return (
-      <div className="relative h-96 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl overflow-hidden">
+      <div className="relative h-80 sm:h-96 rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent" />
         </div>
@@ -204,7 +182,7 @@ export default function HeroSwiper() {
 
   return (
     <div className="relative">
-      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative">
         <Swiper
           modules={[Autoplay, Pagination]}
           spaceBetween={30}
@@ -212,19 +190,14 @@ export default function HeroSwiper() {
           autoplay={{ delay: 4000, disableOnInteraction: false }}
           pagination={{ clickable: true, dynamicBullets: false }}
           loop
-          className="hero-swiper h-96 rounded-3xl overflow-hidden"
+          className="hero-swiper h-80 sm:h-96 rounded-3xl overflow-hidden border border-primary-100 shadow-card dark:border-primary-900/40"
         >
           {featuredNews.map((news) => (
             <SwiperSlide key={news.id}>
-              <div className="relative h-full bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-800 dark:via-gray-850 dark:to-gray-900">
-                <div className="absolute inset-0">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-300/20 to-purple-300/20 rounded-full blur-3xl" />
-                  <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-pink-300/20 to-orange-300/20 rounded-full blur-3xl" />
-                </div>
-
-                <div className="relative h-full flex items-center justify-center px-8 md:px-16">
+              <div className="relative h-full bg-gradient-to-br from-primary-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+                <div className="relative flex h-full items-center justify-center px-6 pb-12 pt-5 sm:px-8 md:px-16">
                   <div className="max-w-4xl mx-auto text-center">
-                    <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
+                    <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
                       <span className="px-3 py-1 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm rounded-full text-sm font-medium text-gray-700 dark:text-gray-300">
                         {news.platform}
                       </span>
@@ -232,17 +205,16 @@ export default function HeroSwiper() {
                         {news.categoryLabel}
                       </span>
                       <span className="flex items-center gap-1 px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium">
-                        {getTrendIcon(news.trendingTrend)}
                         {news.hotScore}
                       </span>
                     </div>
 
-                    <h2 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">{news.title}</h2>
+                    <h2 className="line-clamp-2 text-xl sm:text-2xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">{news.title}</h2>
 
-                    <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">{news.excerpt}</p>
+                    <p className="line-clamp-1 text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-5 max-w-2xl mx-auto leading-relaxed">{news.excerpt}</p>
 
                     <div className="flex items-center justify-center gap-4">
-                      <Link href={news.link} className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+                      <Link href={news.link} className="rounded-full bg-slate-800 px-8 py-3 font-medium text-white transition-colors duration-200 hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white">
                         {t('viewDetails')}
                       </Link>
                       <button className="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300">
@@ -258,11 +230,11 @@ export default function HeroSwiper() {
 
         <style jsx global>{`
           .hero-swiper .swiper-pagination {
-            bottom: 20px !important;
+            bottom: 12px !important;
           }
           .hero-swiper .swiper-pagination-bullet {
             background: rgba(255, 255, 255, 0.9) !important;
-            border: 1px solid rgba(59, 130, 246, 0.45);
+            border: 1px solid rgba(100, 116, 139, 0.45);
             box-shadow: 0 1px 4px rgba(31, 41, 55, 0.2);
             opacity: 1 !important;
             backdrop-filter: blur(8px);
@@ -270,8 +242,9 @@ export default function HeroSwiper() {
             height: 12px !important;
           }
           .hero-swiper .swiper-pagination-bullet-active {
-            background: linear-gradient(45deg, #3b82f6, #8b5cf6) !important;
-            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+            background: #334155 !important;
+            border-color: #334155 !important;
+            box-shadow: none;
           }
         `}</style>
       </motion.div>

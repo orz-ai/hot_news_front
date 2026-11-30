@@ -3,9 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from 'next-intl';
-import { PLATFORMS } from "../../constants/platforms";
 import PlatformCard from "../../components/PlatformCard";
-import LoadingSpinner from "../../components/LoadingSpinner";
+import PlatformCardSkeleton from "../../components/PlatformCardSkeleton";
 import { fetchAllPlatformsData } from "../../utils/api";
 import { PlatformType, TrendingItem } from "../../types";
 import { usePlatformI18n } from "@/lib/platform-i18n";
@@ -36,7 +35,6 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
 
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true);
       try {
         const response = await fetchAllPlatformsData(new Date().toISOString().slice(0, 10));
         if (response.status === '200') {
@@ -58,11 +56,8 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
   });
 
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-      <h1 className="text-3xl font-bold mb-2">{t('title')}</h1>
-      <p className="text-gray-600 dark:text-gray-300 mb-8">{t('description', {count: translatedPlatforms.length})}</p>
-
-      <div className="relative bg-white dark:bg-gray-800 rounded-xl shadow-card overflow-visible border border-gray-100 dark:border-gray-700 mb-12">
+    <motion.div className="pt-8 md:pt-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+      <div className="relative rounded-xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card overflow-visible dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 mb-12">
         <div className="p-5">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="flex-grow">
@@ -105,12 +100,11 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
         <span>{selectedCategory ? t('currentCategory', {category: selectedCategory}) : t('allCategories')}</span>
       </div>
 
-      {loading ? (
-        <div className="py-12 flex justify-center"><LoadingSpinner size="lg" /></div>
-      ) : filteredPlatforms.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {filteredPlatforms.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy={loading}>
           {filteredPlatforms.map((platform, index) => (
-            <PlatformCard key={platform.code} platform={platform} index={index} trendingItems={trendingData[platform.code] || []} />
+            loading ? <PlatformCardSkeleton key={platform.code} /> :
+              <PlatformCard key={platform.code} platform={platform} index={index} trendingItems={trendingData[platform.code] || []} />
           ))}
         </div>
       ) : (

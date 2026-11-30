@@ -135,6 +135,7 @@ export interface CommonTopic {
   platforms_count: number;
   platforms: string[];
   heat: number;
+  heat_method?: string;
   related_items: RelatedItem[];
 }
 

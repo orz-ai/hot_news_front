@@ -1,7 +1,12 @@
 import axios from 'axios';
 import { ApiResponse, PlatformType, AnalysisResponse, PlatformComparisonResponse, CrossPlatformResponse, DataVisualizationResponse, TrendForecastResponse, TrendingItem, HotSummaryResponse } from '../types';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://news.orz.ai/api/v1/dailynews/';
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || 'https://news.orz.ai/api/v1/dailynews/').replace(/\/+$/, '') + '/';
+
+// Analysis and LLM routes are siblings of dailynews and do not end in a slash.
+function apiSiblingUrl(path: string): string {
+  return API_BASE_URL.replace(/dailynews\/$/, path);
+}
 
 /**
  * Returns the UTC calendar date used by the backend.
@@ -117,7 +122,7 @@ export async function fetchMultiplePlatforms(platforms: PlatformType[]): Promise
  */
 export async function fetchAnalysisData(analysisType: string = 'main'): Promise<AnalysisResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'analysis/trend');
+    const baseUrl = apiSiblingUrl('analysis/trend');
     const url = `${baseUrl}?type=${analysisType}`;
     const response = await axios.get<AnalysisResponse>(url);
     return response.data;
@@ -142,7 +147,7 @@ export async function fetchAnalysisData(analysisType: string = 'main'): Promise<
  */
 export async function fetchPlatformComparisonData(): Promise<PlatformComparisonResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'analysis/platform-comparison');
+    const baseUrl = apiSiblingUrl('analysis/platform-comparison');
     const response = await axios.get<PlatformComparisonResponse>(baseUrl);
     return response.data;
   } catch (error) {
@@ -174,7 +179,7 @@ export async function fetchPlatformComparisonData(): Promise<PlatformComparisonR
  */
 export async function fetchCrossPlatformData(): Promise<CrossPlatformResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'analysis/cross-platform');
+    const baseUrl = apiSiblingUrl('analysis/cross-platform');
     const response = await axios.get<CrossPlatformResponse>(baseUrl);
     return response.data;
   } catch (error) {
@@ -196,7 +201,7 @@ export async function fetchCrossPlatformData(): Promise<CrossPlatformResponse> {
  */
 export async function fetchDataVisualization(): Promise<DataVisualizationResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'analysis/data-visualization');
+    const baseUrl = apiSiblingUrl('analysis/data-visualization');
     const response = await axios.get<DataVisualizationResponse>(baseUrl);
     return response.data;
   } catch (error) {
@@ -222,7 +227,7 @@ export async function fetchDataVisualization(): Promise<DataVisualizationRespons
  */
 export async function fetchTrendForecast(timeRange: string = '24h'): Promise<TrendForecastResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'analysis/trend-forecast');
+    const baseUrl = apiSiblingUrl('analysis/trend-forecast');
     const url = `${baseUrl}?time_range=${timeRange}`;
     const response = await axios.get<TrendForecastResponse>(url);
     return response.data;
@@ -264,7 +269,7 @@ export interface SearchResponse {
 
 export async function searchTrendingItems(keyword: string): Promise<SearchResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews/', 'dailynews/search');
+    const baseUrl = apiSiblingUrl('dailynews/search');
     const url = `${baseUrl}?keyword=${encodeURIComponent(keyword)}`;
     const response = await axios.get<SearchResponse>(url);
     return response.data;
@@ -356,7 +361,7 @@ export async function fetchKeywordCloud(options: {
     if (keyword_count) params.append('keyword_count', keyword_count.toString());
 
     const queryString = params.toString();
-    const url = `${API_BASE_URL.replace('dailynews', 'analysis/keyword-cloud')}${queryString ? `?${queryString}` : ''}`;
+    const url = `${apiSiblingUrl('analysis/keyword-cloud')}${queryString ? `?${queryString}` : ''}`;
 
     const response = await axios.get<KeywordCloudResponse>(url);
     return response.data;
@@ -376,7 +381,7 @@ export async function fetchKeywordCloud(options: {
 
 export async function fetchHotSummary(): Promise<HotSummaryResponse> {
   try {
-    const baseUrl = API_BASE_URL.replace('dailynews', 'llm/hot-summary');
+    const baseUrl = apiSiblingUrl('llm/hot-summary');
     const response = await axios.get<HotSummaryResponse>(baseUrl);
     return response.data;
   } catch (error) {

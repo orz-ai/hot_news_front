@@ -140,7 +140,7 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
 
   return (
     <section className="mb-16">
-      <div className="overflow-hidden rounded-3xl border border-primary-100/70 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+      <div className="overflow-hidden rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
         <div className="border-b border-primary-100/70 px-6 py-6 dark:border-gray-800 md:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
