@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { TrendingItem as TrendingItemType } from '../types';
 import LocalTime from './LocalTime';
@@ -20,12 +19,7 @@ export default function TrendingItem({ item, index, platformColor = '#3b76ea' }:
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, delay: index * 0.05 }}
-      className="group"
-    >
+    <div className="group">
       <a href={item.url} target="_blank" rel="noopener noreferrer" className="block p-5 bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors">
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-lg text-white font-medium text-sm shadow-sm transition-all duration-300 group-hover:shadow-md" style={{ background: `linear-gradient(135deg, ${platformColor}, ${adjustColor(platformColor, -20)})`, transform: 'translateZ(0)' }}>{index + 1}</div>
@@ -55,7 +49,7 @@ export default function TrendingItem({ item, index, platformColor = '#3b76ea' }:
           </div>
         </div>
       </a>
-    </motion.div>
+    </div>
   );
 }
 

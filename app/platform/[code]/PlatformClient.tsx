@@ -2,11 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useTranslations } from 'next-intl';
 import { TrendingItem as TrendingItemType, PlatformType } from "../../../types";
 import TrendingItem from "../../../components/TrendingItem";
-import LoadingSpinner from "../../../components/LoadingSpinner";
+import { TrendingListSkeleton } from "../../../components/ContentSkeleton";
 import LocalTime from "../../../components/LocalTime";
 import PlatformIcon from "../../../components/PlatformIcon";
 import { fetchMultiPlatformData } from "../../../utils/api";
@@ -64,7 +63,7 @@ export default function PlatformClient({ platformCode, initialTrendingData = [] 
 
   return (
     <>
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden mb-8 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden mb-8 p-6">
         <div className="flex items-center gap-4 mb-4">
           <PlatformIcon
             code={platformInfo.code}
@@ -90,7 +89,7 @@ export default function PlatformClient({ platformCode, initialTrendingData = [] 
             <span>{trendingData.length > 0 && trendingData[0].publish_time ? <LocalTime value={trendingData[0].publish_time} timeOnly /> : platformInfo.updateFrequency}</span>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
         <div className="p-4 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
@@ -98,9 +97,9 @@ export default function PlatformClient({ platformCode, initialTrendingData = [] 
           <button className="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 flex items-center gap-1" onClick={loadData}>{t('refresh')}</button>
         </div>
 
-        {loading ? (
-          <div className="p-8 flex justify-center"><LoadingSpinner size="lg" /></div>
-        ) : error ? (
+        {loading && trendingData.length === 0 ? (
+          <TrendingListSkeleton label={common('loading')} rows={9} />
+        ) : error && trendingData.length === 0 ? (
           <div className="p-8 text-center text-red-500"><p>{error}</p></div>
         ) : trendingData.length > 0 ? (
           <div>{trendingData.map((item, index) => <TrendingItem key={`${item.title}-${index}`} item={item} index={index} platformColor={platformInfo.color} />)}</div>

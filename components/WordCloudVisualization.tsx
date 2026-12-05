@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlatformType, TrendingItem } from '../types';
 import { fetchKeywordCloud } from '../utils/api';
-import LoadingSpinner from './LoadingSpinner';
 
 interface WordCloudVisualizationProps {
   trendingData: Record<PlatformType, TrendingItem[]>;
@@ -99,7 +98,7 @@ export default function WordCloudVisualization({ selectedPlatforms }: WordCloudV
   }, [selectedCategory, maxWords, selectedPlatforms]);
 
   const processedWords = useMemo(() => {
-    if (loading || apiKeywords.length === 0) return [];
+    if (apiKeywords.length === 0) return [];
 
     const limitedKeywords = apiKeywords.slice(0, maxWords);
     const weights = limitedKeywords.map((item) => item.weight);
@@ -122,7 +121,7 @@ export default function WordCloudVisualization({ selectedPlatforms }: WordCloudV
         fontSize: Math.round(fontSize),
       };
     });
-  }, [apiKeywords, getCategoryForKeyword, loading, maxWords]);
+  }, [apiKeywords, getCategoryForKeyword, maxWords]);
 
   const filteredWords = useMemo(() => {
     if (!selectedCategory) return processedWords;
@@ -243,10 +242,23 @@ export default function WordCloudVisualization({ selectedPlatforms }: WordCloudV
       </div>
 
       <div ref={containerRef} className="relative h-[350px] rounded-xl bg-white dark:bg-gray-800 overflow-hidden shadow-inner word-cloud-container" role="region" aria-label={t('visualizationAria')}>
-        {loading ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center" aria-live="polite">
-            <LoadingSpinner size="lg" className="mb-4" />
-            <div className="text-sm text-gray-500 dark:text-gray-400">{t('loading')}</div>
+        {loading && apiKeywords.length === 0 ? (
+          <div className="absolute inset-0 overflow-hidden px-5 py-6 motion-safe:animate-pulse" role="status">
+            <span className="sr-only">{t('loading')}</span>
+            <div className="flex h-full flex-col items-center justify-center">
+              <div className="relative h-64 w-full max-w-2xl" aria-hidden="true">
+                <div className="absolute left-[8%] top-[14%] h-8 w-24 rounded-lg bg-gray-200 dark:bg-gray-700" />
+                <div className="absolute right-[12%] top-[8%] h-6 w-20 rounded-lg bg-gray-100 dark:bg-gray-700/70" />
+                <div className="absolute left-[28%] top-[34%] h-10 w-36 rounded-lg bg-gray-200 dark:bg-gray-700" />
+                <div className="absolute right-[18%] top-[38%] h-7 w-24 rounded-lg bg-gray-100 dark:bg-gray-700/70" />
+                <div className="absolute left-[12%] top-[60%] h-6 w-20 rounded-lg bg-gray-100 dark:bg-gray-700/70" />
+                <div className="absolute left-[42%] top-[57%] h-8 w-28 rounded-lg bg-gray-200 dark:bg-gray-700" />
+                <div className="absolute right-[9%] top-[65%] h-9 w-32 rounded-lg bg-gray-200 dark:bg-gray-700" />
+                <div className="absolute left-[32%] top-[78%] h-5 w-16 rounded-lg bg-gray-100 dark:bg-gray-700/70" />
+                <div className="absolute right-[34%] top-[20%] h-5 w-14 rounded-lg bg-gray-100 dark:bg-gray-700/70" />
+              </div>
+              <div className="mt-2 h-3 w-56 rounded-full bg-gray-100 dark:bg-gray-700/70" />
+            </div>
           </div>
         ) : spherePositions.length === 0 ? (
           <div className="absolute inset-0 flex items-center justify-center text-gray-500 dark:text-gray-400" aria-live="polite">

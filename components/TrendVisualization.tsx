@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { PlatformType, TrendingItem, PlatformRanking } from '../types';
 import { fetchPlatformComparisonData } from '../utils/api';
-import LoadingSpinner from './LoadingSpinner';
+import { TrendComparisonSkeleton, TrendHeatmapSkeleton, TrendTimelineSkeleton } from './ContentSkeleton';
 import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
 interface TrendVisualizationProps {
   trendingData: Record<PlatformType, TrendingItem[]>;
   timeRange: string;
+  isLoading?: boolean;
 }
 
-export default function TrendVisualization({ trendingData }: TrendVisualizationProps) {
+export default function TrendVisualization({ trendingData, isLoading = false }: TrendVisualizationProps) {
   const t = useTranslations('trendVisualization');
   const locale = useLocale();
   const { getPlatformInfoByCode } = usePlatformI18n();
@@ -30,6 +30,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
   useEffect(() => {
     if (Object.keys(trendingData).length > 0) {
       const platformsByItemCount = Object.entries(trendingData)
+        .filter(([, items]) => Array.isArray(items) && items.length > 0)
         .map(([platform, items]) => ({ platform: platform as PlatformType, count: items.length }))
         .sort((a, b) => b.count - a.count)
         .slice(0, 5)
@@ -39,9 +40,13 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
   }, [trendingData]);
 
   useEffect(() => {
+    let cancelled = false;
+
     const getPlatformComparisonData = async () => {
       try {
         const response = await fetchPlatformComparisonData();
+        if (cancelled) return;
+
         if (response.status === 'success') {
           setPlatformComparisonData({ platformRankings: response.platform_rankings, isLoading: false });
         } else {
@@ -49,14 +54,18 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
         }
       } catch (error) {
         console.error('Error fetching platform comparison data:', error);
-        setPlatformComparisonData((prev) => ({ ...prev, isLoading: false }));
+        if (!cancelled) {
+          setPlatformComparisonData((prev) => ({ ...prev, isLoading: false }));
+        }
       }
     };
 
-    if (Object.keys(trendingData).length > 0) {
-      getPlatformComparisonData();
-    }
-  }, [trendingData]);
+    getPlatformComparisonData();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const togglePlatform = (platform: PlatformType) => {
     setSelectedPlatforms((prev) => (prev.includes(platform) ? prev.filter((p) => p !== platform) : [...prev, platform]));
@@ -114,6 +123,10 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
   }, [getPlatformInfoByCode, platformComparisonData, trendingData]);
 
   const renderHeatmap = () => {
+    if (isLoading && !Object.values(trendingData).some((items) => items.length > 0)) {
+      return <TrendHeatmapSkeleton label={t('heatmap.title')} />;
+    }
+
     const titleFrequency: Record<string, number> = {};
     Object.values(trendingData).flat().map((item) => item.title).forEach((title) => {
       if (!title) return;
@@ -123,6 +136,10 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
     });
 
     const topWords = Object.entries(titleFrequency).sort((a, b) => b[1] - a[1]).slice(0, maxItems).map(([word]) => word);
+
+    if (topWords.length === 0) {
+      return <div className="mt-6 rounded-xl border border-dashed border-gray-200 py-16 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">{t('empty')}</div>;
+    }
 
     return (
       <div className="mt-6">
@@ -202,11 +219,16 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
   };
 
   const renderComparison = () => {
-    if (platformComparisonData.isLoading) {
-      return <div className="mt-6 flex justify-center py-12"><LoadingSpinner size="lg" /></div>;
+    const metrics = platformMetrics.filter((metric) => selectedPlatforms.includes(metric.platform));
+
+    if (platformComparisonData.isLoading && metrics.length === 0) {
+      return <TrendComparisonSkeleton label={t('comparison.title')} />;
     }
 
-    const metrics = platformMetrics.filter((metric) => selectedPlatforms.includes(metric.platform));
+    if (metrics.length === 0) {
+      return <div className="mt-6 rounded-xl border border-dashed border-gray-200 py-16 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">{t('empty')}</div>;
+    }
+
     const maxHeat = Math.max(...metrics.map((metric) => metric.totalHeat), 1);
     const maxAvgHeat = Math.max(...metrics.map((metric) => metric.avgHeat), 1);
     const maxTitleLength = Math.max(...metrics.map((metric) => metric.avgTitleLength || 0), 1);
@@ -233,7 +255,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
                     </div>
                   </div>
                   <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} animate={{ width: `${(metric.totalHeat / maxHeat) * 100}%` }} transition={{ duration: 1, ease: 'easeOut' }} className="h-full" style={{ backgroundColor: metric.color }} />
+                    <div className="h-full" style={{ width: `${(metric.totalHeat / maxHeat) * 100}%`, backgroundColor: metric.color }} />
                   </div>
                 </div>
               ))}
@@ -253,7 +275,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
                     <span className="text-sm text-gray-600 dark:text-gray-400">{formatNumber(metric.avgHeat)}</span>
                   </div>
                   <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} animate={{ width: `${(metric.avgHeat / maxAvgHeat) * 100}%` }} transition={{ duration: 1, ease: 'easeOut' }} className="h-full" style={{ backgroundColor: metric.color }} />
+                    <div className="h-full" style={{ width: `${(metric.avgHeat / maxAvgHeat) * 100}%`, backgroundColor: metric.color }} />
                   </div>
                 </div>
               ))}
@@ -273,7 +295,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
                     <span className="text-sm text-gray-600 dark:text-gray-400">{t('comparison.charCount', { count: metric.avgTitleLength || 0 })}</span>
                   </div>
                   <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} animate={{ width: `${((metric.avgTitleLength || 0) / maxTitleLength) * 100}%` }} transition={{ duration: 1, ease: 'easeOut' }} className="h-full" style={{ backgroundColor: metric.color }} />
+                    <div className="h-full" style={{ width: `${((metric.avgTitleLength || 0) / maxTitleLength) * 100}%`, backgroundColor: metric.color }} />
                   </div>
                 </div>
               ))}
@@ -304,6 +326,14 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
   };
 
   const renderTimeline = () => {
+    if (isLoading && !Object.values(trendingData).some((items) => items.length > 0)) {
+      return <TrendTimelineSkeleton label={t('timeline.title')} />;
+    }
+
+    if (!Object.values(trendingData).some((items) => items.length > 0)) {
+      return <div className="mt-6 rounded-xl border border-dashed border-gray-200 py-16 text-center text-sm text-gray-500 dark:border-gray-700 dark:text-gray-400">{t('empty')}</div>;
+    }
+
     const hours = Array.from({ length: 24 }, (_, i) => i);
     const timelineData = selectedPlatforms.map((platform) => {
       const platformInfo = getPlatformInfoByCode(platform);
@@ -338,7 +368,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
                   <div className="w-full h-full flex items-end">
                     {data.distribution.map((value, hour) => {
                       const height = maxValue > 0 ? (value / maxValue) * 100 : 0;
-                      return <motion.div key={hour} initial={{ height: 0 }} animate={{ height: `${height}%` }} transition={{ duration: 1, delay: hour * 0.03 }} className="flex-1 mx-0.5" style={{ backgroundColor: `${data.color}40`, minHeight: value > 0 ? 2 : 0 }} />;
+                      return <div key={hour} className="flex-1 mx-0.5" style={{ backgroundColor: `${data.color}40`, height: `${height}%`, minHeight: value > 0 ? 2 : 0 }} />;
                     })}
                   </div>
                 </div>

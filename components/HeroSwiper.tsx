@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { fetchMultiPlatformData } from "../utils/api";
@@ -55,11 +54,13 @@ const CATEGORY_COLOR_MAP = {
   general: 'bg-gray-500',
 } as const;
 
-export default function HeroSwiper() {
+interface HeroSwiperProps {
+  initialTrendingData?: Partial<Record<PlatformType, TrendingItem[]>>;
+}
+
+export default function HeroSwiper({ initialTrendingData = {} }: HeroSwiperProps) {
   const t = useTranslations('heroSwiper');
   const { getPlatformShortName, getPlatformInfoByCode } = usePlatformI18n();
-  const [featuredNews, setFeaturedNews] = useState<FeaturedNews[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   const categoryLabels = useMemo(
     () => ({
@@ -121,50 +122,64 @@ export default function HeroSwiper() {
     },
   ];
 
+  const buildFeaturedNews = (
+    platformData: Partial<Record<PlatformType, TrendingItem[]>>
+  ): FeaturedNews[] => {
+    const allFeaturedNews: FeaturedNews[] = [];
+
+    FEATURED_PLATFORMS.forEach((platform) => {
+      const items = platformData[platform];
+      if (!Array.isArray(items)) return;
+
+      const validItems = items.filter((item) => item.title && item.title.trim().length > 0 && item.title.length < 200);
+      const topItems = validItems.slice(0, 3);
+      const categoryId = PLATFORM_CATEGORY_MAP[platform] || 'general';
+
+      topItems.forEach((item, index) => {
+        const rawScore = parseFloat(item.score || '0');
+        const score = rawScore > 0 ? rawScore : 95 - index * 3;
+
+        allFeaturedNews.push({
+          id: `${platform}-${index}-${item.title}`,
+          title: item.title.trim(),
+          platform: getPlatformShortName(platform as PlatformType),
+          platformCode: platform as PlatformType,
+          categoryId,
+          categoryLabel: categoryLabels[categoryId],
+          excerpt: generateExcerpt(item, getPlatformShortName(platform as PlatformType)),
+          link: item.url || '#',
+          hotScore: Math.round(Math.min(score, 99.9) * 10) / 10,
+        });
+      });
+    });
+
+    const sortedNews = allFeaturedNews
+      .filter((news) => news.title && news.title !== 'undefined')
+      .sort((a, b) => b.hotScore - a.hotScore)
+      .slice(0, 5);
+
+    if (sortedNews.length < 3) {
+      return [...sortedNews, ...getFallbackNews().slice(0, 5 - sortedNews.length)];
+    }
+
+    return sortedNews;
+  };
+
+  const [featuredNews, setFeaturedNews] = useState<FeaturedNews[]>(() => buildFeaturedNews(initialTrendingData));
+
   useEffect(() => {
     const fetchFeaturedNews = async () => {
-      setIsLoading(true);
       try {
         const platformData = await fetchMultiPlatformData(FEATURED_PLATFORMS);
-        const allFeaturedNews: FeaturedNews[] = [];
+        const featuredByPlatform = FEATURED_PLATFORMS.reduce((state, platform) => {
+          state[platform] = platformData[platform]?.data || [];
+          return state;
+        }, {} as Partial<Record<PlatformType, TrendingItem[]>>);
 
-        Object.entries(platformData).forEach(([platform, response]) => {
-          if (response.status === 'success' || response.status === '200') {
-            const validItems = response.data.filter((item) => item.title && item.title.trim().length > 0 && item.title.length < 200);
-            const topItems = validItems.slice(0, 3);
-            const categoryId = PLATFORM_CATEGORY_MAP[platform] || 'general';
-
-            topItems.forEach((item, index) => {
-              const rawScore = parseFloat(item.score || '0');
-              const score = rawScore > 0 ? rawScore : 95 - index * 3 - Math.random() * 5;
-
-              allFeaturedNews.push({
-                id: `${platform}-${Date.now()}-${index}`,
-                title: item.title.trim(),
-                platform: getPlatformShortName(platform as PlatformType),
-                platformCode: platform as PlatformType,
-                categoryId,
-                categoryLabel: categoryLabels[categoryId],
-                excerpt: generateExcerpt(item, getPlatformShortName(platform as PlatformType)),
-                link: item.url || '#',
-                hotScore: Math.round(Math.min(score, 99.9) * 10) / 10,
-              });
-            });
-          }
-        });
-
-        let sortedNews = allFeaturedNews.filter((news) => news.title && news.title !== 'undefined').sort((a, b) => b.hotScore - a.hotScore).slice(0, 5);
-
-        if (sortedNews.length < 3) {
-          sortedNews = [...sortedNews, ...getFallbackNews().slice(0, 5 - sortedNews.length)];
-        }
-
-        setFeaturedNews(sortedNews);
+        setFeaturedNews(buildFeaturedNews(featuredByPlatform));
       } catch (error) {
         console.error('Error fetching featured news:', error);
         setFeaturedNews(getFallbackNews());
-      } finally {
-        setIsLoading(false);
       }
     };
 
@@ -173,19 +188,9 @@ export default function HeroSwiper() {
 
   const getCategoryColor = (categoryId: keyof typeof CATEGORY_COLOR_MAP) => CATEGORY_COLOR_MAP[categoryId] || CATEGORY_COLOR_MAP.general;
 
-  if (isLoading) {
-    return (
-      <div className="relative h-80 sm:h-96 rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent" />
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="relative">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative">
+      <div className="relative">
         <Swiper
           modules={[Autoplay, Pagination]}
           spaceBetween={30}
@@ -263,7 +268,7 @@ export default function HeroSwiper() {
             box-shadow: none;
           }
         `}</style>
-      </motion.div>
+      </div>
     </div>
   );
 }

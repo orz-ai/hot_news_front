@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { PlatformType, TrendingItem, TrendForecastResponse } from '../types';
 import { PLATFORMS } from '../constants/platforms';
 import { fetchTrendForecast } from '../utils/api';
-import LoadingSpinner from './LoadingSpinner';
+import { TrendPredictionSkeleton } from './ContentSkeleton';
 import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
 interface TrendPredictionProps {
   trendingData: Record<PlatformType, TrendingItem[]>;
+  isLoading?: boolean;
 }
 
 interface PredictionResult {
@@ -24,7 +24,7 @@ interface PredictionResult {
   category: string;
 }
 
-export default function TrendPrediction({ trendingData }: TrendPredictionProps) {
+export default function TrendPrediction({ trendingData, isLoading = false }: TrendPredictionProps) {
   const t = useTranslations('trendPrediction');
   const { getPlatformInfoByCode } = usePlatformI18n();
   const [timeFrame, setTimeFrame] = useState<'day' | 'week' | 'month'>('day');
@@ -126,15 +126,12 @@ export default function TrendPrediction({ trendingData }: TrendPredictionProps) 
 
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{forecastData?.description || defaultDescription}</p>
 
-      {loading ? (
-        <div className="py-16 flex flex-col items-center justify-center">
-          <LoadingSpinner size="lg" className="mb-4" />
-          <p className="text-gray-500 dark:text-gray-400">{t('loading')}</p>
-        </div>
+      {(loading || isLoading) && predictions.length === 0 ? (
+        <TrendPredictionSkeleton label={t('loading')} />
       ) : predictions.length > 0 ? (
         <div className="space-y-6">
-          {predictions.map((prediction, index) => (
-            <motion.div key={prediction.topic} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.1 }} className="bg-gray-50 dark:bg-gray-750 rounded-xl p-5">
+          {predictions.map((prediction) => (
+            <div key={prediction.topic} className="bg-gray-50 dark:bg-gray-750 rounded-xl p-5">
               <div className="flex flex-col md:flex-row md:items-center gap-4 mb-4">
                 <div className="flex-grow">
                   <div className="flex items-center gap-2 mb-2">
@@ -203,15 +200,14 @@ export default function TrendPrediction({ trendingData }: TrendPredictionProps) 
                     {Array.from({ length: 7 }).map((_, i) => {
                       const trend = prediction.growthScore / 100;
                       const baseHeight = 30 + i * trend * 10;
-                      const randomVariance = Math.random() * 15 - 7.5;
-                      const height = Math.max(5, Math.min(100, baseHeight + randomVariance));
+                      const height = Math.max(5, Math.min(100, baseHeight));
 
-                      return <motion.div key={i} className="flex-1 mx-0.5 rounded-t-sm" style={{ backgroundColor: getGrowthColor(prediction.growthScore), opacity: 0.7 + i * 0.05 }} initial={{ height: 0 }} animate={{ height: `${height}%` }} transition={{ duration: 0.5, delay: 0.3 + i * 0.05 }} />;
+                      return <div key={i} className="flex-1 mx-0.5 rounded-t-sm" style={{ backgroundColor: getGrowthColor(prediction.growthScore), height: `${height}%`, opacity: 0.7 + i * 0.05 }} />;
                     })}
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       ) : (

@@ -22,6 +22,213 @@
     "latest": "Dernier",
     "backToTop": "Retour en haut"
   },
+  "apiDocs": {
+    "title": "API ouverte de Hot News Digest",
+    "description": "Tous les points de terminaison sont directement utilisables, renvoient du JSON et acceptent les requêtes cross-origin.",
+    "swagger": "Documentation Swagger",
+    "openApiJson": "OpenAPI JSON",
+    "mcpDocs": "Documentation MCP",
+    "cards": {
+      "baseUrl": "URL de base",
+      "auth": "Authentification",
+      "noAuth": "Aucune authentification",
+      "responseFormat": "Format de réponse"
+    },
+    "endpointList": "Points de terminaison",
+    "groups": {
+      "hotLists": "Classements",
+      "analysis": "Analyse des tendances",
+      "aiSummary": "Résumés IA",
+      "tools": "Utilitaires",
+      "system": "Système"
+    },
+    "onlineDebugger": "Bac à sable REST API",
+    "parameters": {
+      "title": "Paramètres de requête",
+      "empty": "Ce point de terminaison ne nécessite aucun paramètre.",
+      "required": "Obligatoire",
+      "date": {
+        "label": "Date",
+        "description": "Format : AAAA-MM-JJ. Laissez vide pour aujourd'hui."
+      },
+      "refresh": {
+        "label": "Forcer l'actualisation",
+        "description": "Recalcule les données en cache. Laissez vide pour une requête normale.",
+        "options": {
+          "defaultFalse": "Par défaut (false)",
+          "true": "true",
+          "false": "false"
+        }
+      },
+      "platforms": {
+        "label": "Codes des plateformes",
+        "description": "Séparez plusieurs plateformes par des virgules."
+      },
+      "platform": {
+        "label": "Code de la plateforme",
+        "description": "Par exemple : baidu, weibo, zhihu, github."
+      },
+      "keyword": {
+        "label": "Mot-clé",
+        "description": "Mot-clé de tendance à rechercher."
+      },
+      "limit": {
+        "label": "Nombre de résultats",
+        "description": "Nombre maximal de résultats à renvoyer."
+      },
+      "type": {
+        "label": "Type d'analyse",
+        "description": "Choisissez la dimension d'analyse à renvoyer.",
+        "options": {
+          "main": "main · Analyse thématique",
+          "platform": "platform · Comparaison des plateformes",
+          "cross": "cross · Tendances multi-plateformes",
+          "advanced": "advanced · Analyse avancée"
+        }
+      },
+      "category": {
+        "label": "Catégorie",
+        "description": "Par exemple : technologie, divertissement, finance.",
+        "categoryExample": "technologie"
+      },
+      "keyword_count": {
+        "label": "Nombre de mots-clés",
+        "description": "Renvoie 200 mots-clés par défaut."
+      },
+      "time_range": {
+        "label": "Période de prévision",
+        "description": "Période couverte par la prévision.",
+        "options": {
+          "24h": "24 heures",
+          "7d": "7 jours",
+          "30d": "30 jours"
+        }
+      },
+      "url": {
+        "label": "URL du site",
+        "description": "Doit être une adresse HTTP ou HTTPS complète."
+      }
+    },
+    "endpoints": {
+      "platform-news": {
+        "name": "Classement d'une plateforme",
+        "description": "Récupère le classement complet d'une plateforme pour une journée donnée."
+      },
+      "all-news": {
+        "name": "Classements de toutes les plateformes",
+        "description": "Renvoie les classements de toutes les plateformes prises en charge en une requête."
+      },
+      "multi-news": {
+        "name": "Classements multi-plateformes",
+        "description": "Récupère les classements de plusieurs plateformes indiquées en une requête."
+      },
+      "search-news": {
+        "name": "Rechercher des tendances",
+        "description": "Recherche des titres tendance sur une ou plusieurs plateformes par mot-clé."
+      },
+      "trend-analysis": {
+        "name": "Analyse des tendances thématiques",
+        "description": "Renvoie les mots-clés populaires, la répartition des thèmes et les groupes de sujets associés."
+      },
+      "platform-comparison": {
+        "name": "Comparaison des plateformes",
+        "description": "Compare la popularité, le volume de données et la fréquence de mise à jour."
+      },
+      "cross-platform": {
+        "name": "Tendances multi-plateformes",
+        "description": "Identifie les sujets tendance présents sur plusieurs plateformes."
+      },
+      "advanced-analysis": {
+        "name": "Analyse avancée",
+        "description": "Obtient une analyse avancée des mots-clés, du sentiment et de l'évolution des tendances."
+      },
+      "prediction": {
+        "name": "Prévision des tendances",
+        "description": "Prévoit l'évolution des sujets tendance à partir des données historiques."
+      },
+      "keyword-cloud": {
+        "name": "Nuage de mots-clés",
+        "description": "Renvoie les mots-clés tendance organisés par poids et catégorie."
+      },
+      "data-visualization": {
+        "name": "Données de visualisation",
+        "description": "Obtient les données des visualisations frontend, notamment la répartition de la popularité."
+      },
+      "trend-forecast": {
+        "name": "Prévision d'évolution des tendances",
+        "description": "Obtient les tendances et prévisions pour une période donnée."
+      },
+      "hot-summary": {
+        "name": "Résumé quotidien",
+        "description": "Obtient le résumé web généré par IA pour une date donnée."
+      },
+      "latest-summary": {
+        "name": "Dernier résumé",
+        "description": "Obtient la version la plus récente du résumé."
+      },
+      "website-meta": {
+        "name": "Métadonnées d'un site",
+        "description": "Lit le titre, la description, les données Open Graph et l'icône d'une page publique."
+      },
+      "health": {
+        "name": "Contrôle de santé",
+        "description": "Vérifie si le service API fonctionne normalement."
+      }
+    },
+    "request": {
+      "preview": "Aperçu de la requête",
+      "requestUrl": "URL de requête",
+      "send": "Envoyer la requête",
+      "sending": "Envoi...",
+      "missingRequired": "Veuillez d'abord remplir tous les paramètres obligatoires.",
+      "response": "Réponse",
+      "copied": "Copié",
+      "copy": "Copier",
+      "copyResponse": "Copier la réponse",
+      "copyFailed": "Échec de la copie. Sélectionnez le texte manuellement",
+      "emptyResponse": "La réponse JSON s'affichera ici après l'envoi d'une requête.",
+      "timeout": "La requête a dépassé 30 secondes et a été annulée.",
+      "failed": "La requête a échoué. Veuillez réessayer plus tard."
+    },
+    "mcp": {
+      "title": "Documentation MCP",
+      "description": "Connectez les données tendance à des clients IA compatibles avec MCP distant via Streamable HTTP.",
+      "badge": "Lecture seule · Streamable HTTP",
+      "serverUrl": "URL du serveur MCP",
+      "clientConfig": "Exemple de configuration client",
+      "curlExample": "cURL : obtenir les 5 principales tendances Weibo",
+      "configHint": "Le format de configuration dépend du produit et doit prendre en charge Streamable HTTP distant. Si vous avez configuré un jeton pour un déploiement auto-hébergé, définissez <code>Authorization: Bearer TOKEN</code> dans les en-têtes de requête du client.",
+      "toolsTitle": "Outils disponibles",
+      "table": {
+        "tool": "Outil",
+        "purpose": "Utilisation",
+        "parameters": "Paramètres"
+      },
+      "tools": {
+        "list_platforms": {
+          "description": "Liste les codes de plateforme disponibles.",
+          "params": "Aucun paramètre"
+        },
+        "get_hot_news": {
+          "description": "Obtient le classement d'une plateforme donnée.",
+          "params": "platform (obligatoire), date, limit"
+        },
+        "search_hot_news": {
+          "description": "Recherche dans les classements par mot-clé du titre.",
+          "params": "keyword (obligatoire), platform, date, limit"
+        },
+        "get_cross_platform_topics": {
+          "description": "Obtient les analyses multi-plateformes déjà générées.",
+          "params": "date, limit"
+        },
+        "get_hot_summary": {
+          "description": "Obtient un résumé IA enregistré.",
+          "params": "date ; laissez vide pour le dernier résumé"
+        }
+      },
+      "footnote": "Les dates utilisent le format AAAA-MM-JJ et UTC par défaut ; limit va de 1 à 50. Les classements historiques correspondent au dernier crawl réussi de la journée. Si l'analyse ou le résumé n'a pas encore été généré, aucun résultat n'est renvoyé."
+    }
+  },
   "languageSwitcher": {
     "label": "Changer de langue"
   },
@@ -98,7 +305,8 @@
     "missionTitle": "Notre mission",
     "mission": "À l'ère de la surcharge d'information, les gens sont souvent noyés dans des contenus fragmentés. Hot News Digest vise à aider les utilisateurs à accéder efficacement aux contenus populaires des différentes plateformes, afin de gagner du temps sans manquer l'essentiel.",
     "platformsTitle": "Plateformes prises en charge",
-    "platforms": "Nous prenons actuellement en charge 17 grandes plateformes, notamment les réseaux sociaux, les actualités, les communautés techniques et les plateformes vidéo. Les contenus sont mis à jour toutes les 30 minutes.",
+    "platforms": "Nous prenons en charge les principales plateformes sociales, d'actualité, techniques, financières et vidéo. Les contenus sont mis à jour régulièrement.",
+    "updateInterval": "Mise à jour",
     "apiTitle": "Service API",
     "api": "Nous proposons une API RESTful permettant aux développeurs de récupérer les données tendance de chaque plateforme. Elle est simple à utiliser, compatible CORS et sa documentation détaillée est disponible sur la page d'accueil.",
     "privacyTitle": "Confidentialité",
@@ -419,6 +627,7 @@
       "timeline": "Timeline"
     },
     "selectPlatform": "Select platforms:",
+    "empty": "Aucune donnée de visualisation disponible",
     "heatmap": {
       "title": "Topic heat distribution",
       "showTopicWords": "Show {count} topic words",

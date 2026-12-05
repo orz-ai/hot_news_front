@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 import { useTranslations } from 'next-intl';
 import PlatformCard from "../../components/PlatformCard";
 import PlatformCardSkeleton from "../../components/PlatformCardSkeleton";
+import { PLATFORMS } from "../../constants/platforms";
 import { fetchAllPlatformsData } from "../../utils/api";
 import { PlatformType, TrendingItem } from "../../types";
 import { usePlatformI18n } from "@/lib/platform-i18n";
@@ -17,7 +17,12 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [loading, setLoading] = useState(Object.keys(initialTrendingData).length === 0);
+  const [loading, setLoading] = useState<Record<PlatformType, boolean>>(() =>
+    PLATFORMS.reduce((state, platform) => {
+      state[platform.code] = !Array.isArray(initialTrendingData[platform.code]);
+      return state;
+    }, {} as Record<PlatformType, boolean>)
+  );
   const [trendingData, setTrendingData] = useState<Record<PlatformType, TrendingItem[]>>(initialTrendingData as Record<PlatformType, TrendingItem[]>);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const t = useTranslations('allPlatforms');
@@ -38,10 +43,15 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
       try {
         const response = await fetchAllPlatformsData(new Date().toISOString().slice(0, 10));
         if (response.status === '200') {
-          setTrendingData(response.data);
+          setTrendingData((prev) => ({ ...prev, ...response.data }));
         }
       } finally {
-        setLoading(false);
+        setLoading(() =>
+          PLATFORMS.reduce((state, platform) => {
+            state[platform.code] = false;
+            return state;
+          }, {} as Record<PlatformType, boolean>)
+        );
       }
     };
     fetchData();
@@ -56,7 +66,7 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
   });
 
   return (
-    <motion.div className="pt-8 md:pt-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+    <div className="pt-8 md:pt-10">
       <div className="relative rounded-xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card overflow-visible dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 mb-12">
         <div className="p-5">
           <div className="flex flex-col md:flex-row gap-4">
@@ -96,10 +106,10 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
       </div>
 
       {filteredPlatforms.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy={loading}>
-          {filteredPlatforms.map((platform, index) => (
-            loading ? <PlatformCardSkeleton key={platform.code} /> :
-              <PlatformCard key={platform.code} platform={platform} index={index} trendingItems={trendingData[platform.code] || []} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy={filteredPlatforms.some((platform) => loading[platform.code])}>
+          {filteredPlatforms.map((platform) => (
+            loading[platform.code] ? <PlatformCardSkeleton key={platform.code} /> :
+              <PlatformCard key={platform.code} platform={platform} trendingItems={trendingData[platform.code] || []} />
           ))}
         </div>
       ) : (
@@ -109,6 +119,6 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
           <button onClick={() => { setSearchTerm(''); setSelectedCategory(null); }} className="text-primary-600 dark:text-primary-400 hover:underline">{t('clearAll')}</button>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

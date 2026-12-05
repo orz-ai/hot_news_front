@@ -22,6 +22,213 @@
     "latest": "Neueste",
     "backToTop": "Nach oben"
   },
+  "apiDocs": {
+    "title": "Offene API von Hot News Digest",
+    "description": "Alle Endpunkte können direkt aufgerufen werden, liefern JSON und unterstützen Cross-Origin-Anfragen.",
+    "swagger": "Swagger-Dokumentation",
+    "openApiJson": "OpenAPI JSON",
+    "mcpDocs": "MCP-Dokumentation",
+    "cards": {
+      "baseUrl": "Base-URL",
+      "auth": "Authentifizierung",
+      "noAuth": "Keine Authentifizierung",
+      "responseFormat": "Antwortformat"
+    },
+    "endpointList": "Endpunkte",
+    "groups": {
+      "hotLists": "Trendlisten",
+      "analysis": "Trendanalyse",
+      "aiSummary": "KI-Zusammenfassungen",
+      "tools": "Dienstprogramme",
+      "system": "System"
+    },
+    "onlineDebugger": "REST-API-Playground",
+    "parameters": {
+      "title": "Anfrageparameter",
+      "empty": "Dieser Endpunkt benötigt keine Parameter.",
+      "required": "Erforderlich",
+      "date": {
+        "label": "Datum",
+        "description": "Format: JJJJ-MM-TT. Leer lassen für heute."
+      },
+      "refresh": {
+        "label": "Aktualisierung erzwingen",
+        "description": "Berechnet zwischengespeicherte Daten neu. Bei normalen Anfragen leer lassen.",
+        "options": {
+          "defaultFalse": "Standard (false)",
+          "true": "true",
+          "false": "false"
+        }
+      },
+      "platforms": {
+        "label": "Plattformcodes",
+        "description": "Mehrere Plattformen durch Kommas trennen."
+      },
+      "platform": {
+        "label": "Plattformcode",
+        "description": "Zum Beispiel: baidu, weibo, zhihu, github."
+      },
+      "keyword": {
+        "label": "Schlagwort",
+        "description": "Das gesuchte Trend-Schlagwort."
+      },
+      "limit": {
+        "label": "Ergebnislimit",
+        "description": "Maximale Anzahl zurückgegebener Ergebnisse."
+      },
+      "type": {
+        "label": "Analysetyp",
+        "description": "Wähle die zurückzugebende Analysedimension.",
+        "options": {
+          "main": "main · Themenanalyse",
+          "platform": "platform · Plattformvergleich",
+          "cross": "cross · Plattformübergreifende Trends",
+          "advanced": "advanced · Erweiterte Analyse"
+        }
+      },
+      "category": {
+        "label": "Kategorie",
+        "description": "Zum Beispiel: Technik, Unterhaltung, Finanzen.",
+        "categoryExample": "Technik"
+      },
+      "keyword_count": {
+        "label": "Schlagwortanzahl",
+        "description": "Standardmäßig werden 200 Schlagwörter zurückgegeben."
+      },
+      "time_range": {
+        "label": "Prognosezeitraum",
+        "description": "Der von der Prognose abgedeckte Zeitraum.",
+        "options": {
+          "24h": "24 Stunden",
+          "7d": "7 Tage",
+          "30d": "30 Tage"
+        }
+      },
+      "url": {
+        "label": "Website-URL",
+        "description": "Muss eine vollständige HTTP- oder HTTPS-Adresse sein."
+      }
+    },
+    "endpoints": {
+      "platform-news": {
+        "name": "Trendliste einer Plattform",
+        "description": "Ruft die vollständige Trendliste einer Plattform für einen bestimmten Tag ab."
+      },
+      "all-news": {
+        "name": "Trendlisten aller Plattformen",
+        "description": "Gibt die Trendlisten aller unterstützten Plattformen in einer Anfrage zurück."
+      },
+      "multi-news": {
+        "name": "Trendlisten mehrerer Plattformen",
+        "description": "Ruft die Trendlisten mehrerer angegebener Plattformen in einer Anfrage ab."
+      },
+      "search-news": {
+        "name": "Trends suchen",
+        "description": "Durchsucht Trendtitel einer oder mehrerer Plattformen nach Schlagwörtern."
+      },
+      "trend-analysis": {
+        "name": "Thementrend-Analyse",
+        "description": "Gibt beliebte Schlagwörter, Themenverteilung und verwandte Themengruppen zurück."
+      },
+      "platform-comparison": {
+        "name": "Plattformvergleich",
+        "description": "Vergleicht Beliebtheit, Datenmenge und Aktualisierungsfrequenz der Plattformen."
+      },
+      "cross-platform": {
+        "name": "Plattformübergreifende Trends",
+        "description": "Findet Trendthemen, die auf mehreren Plattformen erscheinen."
+      },
+      "advanced-analysis": {
+        "name": "Erweiterte Analyse",
+        "description": "Liefert erweiterte Analysen zu Schlagwörtern, Stimmung und Trendentwicklung."
+      },
+      "prediction": {
+        "name": "Trendprognose",
+        "description": "Prognostiziert die Entwicklung von Trendthemen anhand historischer Daten."
+      },
+      "keyword-cloud": {
+        "name": "Schlagwortwolke",
+        "description": "Gibt Trend-Schlagwörter nach Gewicht und Kategorie geordnet zurück."
+      },
+      "data-visualization": {
+        "name": "Visualisierungsdaten",
+        "description": "Ruft Daten für Frontend-Visualisierungen wie die Themenbeliebtheit ab."
+      },
+      "trend-forecast": {
+        "name": "Trendentwicklungsprognose",
+        "description": "Ruft Trend- und Prognosedaten für einen bestimmten Zeitraum ab."
+      },
+      "hot-summary": {
+        "name": "Tägliche Trendzusammenfassung",
+        "description": "Ruft die KI-generierte webweite Trendzusammenfassung für ein Datum ab."
+      },
+      "latest-summary": {
+        "name": "Neueste Trendzusammenfassung",
+        "description": "Ruft die aktuell neueste Trendzusammenfassung ab."
+      },
+      "website-meta": {
+        "name": "Website-Metadaten",
+        "description": "Liest Titel, Beschreibung, Open-Graph-Daten und Icon einer öffentlichen Webseite."
+      },
+      "health": {
+        "name": "Statusprüfung",
+        "description": "Prüft, ob der API-Dienst ordnungsgemäß läuft."
+      }
+    },
+    "request": {
+      "preview": "Anfragevorschau",
+      "requestUrl": "Anfrage-URL",
+      "send": "Anfrage senden",
+      "sending": "Wird gesendet...",
+      "missingRequired": "Bitte zuerst alle erforderlichen Parameter ausfüllen.",
+      "response": "Antwort",
+      "copied": "Kopiert",
+      "copy": "Kopieren",
+      "copyResponse": "Antwort kopieren",
+      "copyFailed": "Kopieren fehlgeschlagen. Text bitte manuell markieren",
+      "emptyResponse": "Die JSON-Antwort wird hier angezeigt, nachdem du eine Anfrage gesendet hast.",
+      "timeout": "Die Anfrage dauerte länger als 30 Sekunden und wurde abgebrochen.",
+      "failed": "Die Anfrage ist fehlgeschlagen. Bitte versuche es später erneut."
+    },
+    "mcp": {
+      "title": "MCP-Dokumentation",
+      "description": "Binde Trenddaten über Streamable HTTP in KI-Clients ein, die remote MCP unterstützen.",
+      "badge": "Nur lesen · Streamable HTTP",
+      "serverUrl": "MCP-Server-URL",
+      "clientConfig": "Beispiel für die Clientkonfiguration",
+      "curlExample": "cURL: die 5 wichtigsten Weibo-Trends abrufen",
+      "configHint": "Das Konfigurationsformat hängt vom Produkt ab und muss remote Streamable HTTP unterstützen. Wenn du für eine selbst gehostete Bereitstellung ein Token konfiguriert hast, setze <code>Authorization: Bearer TOKEN</code> in den Anfrage-Headern des Clients.",
+      "toolsTitle": "Verfügbare Tools",
+      "table": {
+        "tool": "Tool",
+        "purpose": "Zweck",
+        "parameters": "Parameter"
+      },
+      "tools": {
+        "list_platforms": {
+          "description": "Listet die verfügbaren Plattformcodes auf.",
+          "params": "Keine Parameter"
+        },
+        "get_hot_news": {
+          "description": "Ruft die Trendliste einer bestimmten Plattform ab.",
+          "params": "platform (erforderlich), date, limit"
+        },
+        "search_hot_news": {
+          "description": "Durchsucht Trendlisten nach einem Schlagwort im Titel.",
+          "params": "keyword (erforderlich), platform, date, limit"
+        },
+        "get_cross_platform_topics": {
+          "description": "Ruft generierte plattformübergreifende Trendanalysen ab.",
+          "params": "date, limit"
+        },
+        "get_hot_summary": {
+          "description": "Ruft eine gespeicherte KI-Trendzusammenfassung ab.",
+          "params": "date; leer lassen für die neueste Zusammenfassung"
+        }
+      },
+      "footnote": "Datumsangaben verwenden JJJJ-MM-TT und standardmäßig UTC; limit liegt zwischen 1 und 50. Historische Trendlisten entsprechen dem letzten erfolgreichen Crawl des Tages. Wenn Analyse oder Zusammenfassung noch nicht erstellt wurden, werden keine Ergebnisse zurückgegeben."
+    }
+  },
   "languageSwitcher": {
     "label": "Sprache wechseln"
   },
@@ -98,7 +305,8 @@
     "missionTitle": "Unsere Mission",
     "mission": "Im Zeitalter der Informationsflut gehen wichtige Inhalte oft in fragmentierten Informationen unter. Hot News Digest hilft dabei, populäre Inhalte verschiedener Plattformen effizient zu erfassen, Zeit zu sparen und dennoch nichts Wichtiges zu verpassen.",
     "platformsTitle": "Unterstützte Plattformen",
-    "platforms": "Derzeit unterstützen wir Trendinhalte von 17 großen Plattformen, darunter soziale Medien, Nachrichtenportale, Tech-Communities und Videoplattformen. Die Inhalte werden alle 30 Minuten aktualisiert.",
+    "platforms": "Wir unterstützen große Plattformen aus sozialen Medien, Nachrichten, Tech-Communities, Finanzen und Video. Die Inhalte werden regelmäßig aktualisiert.",
+    "updateInterval": "Aktualisierung",
     "apiTitle": "API-Service",
     "api": "Wir bieten eine RESTful-API, mit der Entwickler Trenddaten der Plattformen abrufen können. Sie ist einfach zu nutzen, unterstützt CORS und eine detaillierte Anleitung findest du auf der Startseite.",
     "privacyTitle": "Datenschutz",
@@ -419,6 +627,7 @@
       "timeline": "Timeline"
     },
     "selectPlatform": "Select platforms:",
+    "empty": "Keine Visualisierungsdaten verfügbar",
     "heatmap": {
       "title": "Topic heat distribution",
       "showTopicWords": "Show {count} topic words",

@@ -6,7 +6,14 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { PLATFORMS } from "../constants/platforms";
 import PlatformCard from "../components/PlatformCard";
-import LoadingSpinner from "../components/LoadingSpinner";
+import PlatformCardSkeleton from "../components/PlatformCardSkeleton";
+import {
+  CrossPlatformTopicsSkeleton,
+  KeywordChipsSkeleton,
+  PlatformRankingsSkeleton,
+  TimeDistributionSkeleton,
+  TopicDistributionSkeleton,
+} from "../components/ContentSkeleton";
 import HotSummary from "../components/HotSummary";
 import WordCloudVisualization from "../components/WordCloudVisualization";
 import TopicHeatVisualization from "../components/TopicHeatVisualization";
@@ -20,21 +27,6 @@ import { CommonTopic, HotKeyword, HotSummaryResponse, PlatformRanking, PlatformT
 import HeroSwiper from "@/components/HeroSwiper";
 import PlatformIcon from "@/components/PlatformIcon";
 import { usePlatformI18n } from "@/lib/platform-i18n";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
 
 const CATEGORY_COLORS: Record<string, string> = {
   tech: '#10B981',
@@ -63,6 +55,15 @@ interface HomeClientProps {
   initialSummary?: HotSummaryResponse | null;
 }
 
+function getInitialLoadingState(
+  initialTrendingData: Partial<Record<PlatformType, TrendingItemType[]>>
+): Record<PlatformType, boolean> {
+  return PLATFORMS.reduce((state, platform) => {
+    state[platform.code] = !Array.isArray(initialTrendingData[platform.code]);
+    return state;
+  }, {} as Record<PlatformType, boolean>);
+}
+
 export default function HomeClient({ initialTrendingData = {}, initialSummary = null }: HomeClientProps) {
   const t = useTranslations('home');
   const common = useTranslations('common');
@@ -72,7 +73,7 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
   const { translatedPlatforms, getPlatformInfoByCode } = usePlatformI18n();
 
   const [trendingData, setTrendingData] = useState<Record<PlatformType, TrendingItemType[]>>(initialTrendingData as Record<PlatformType, TrendingItemType[]>);
-  const [loading, setLoading] = useState<Record<PlatformType, boolean>>({} as Record<PlatformType, boolean>);
+  const [loading, setLoading] = useState<Record<PlatformType, boolean>>(() => getInitialLoadingState(initialTrendingData));
   const [allDataLoaded, setAllDataLoaded] = useState(Object.keys(initialTrendingData).length > 0);
   const [dataLoadProgress, setDataLoadProgress] = useState(0);
   const [timeRange, setTimeRange] = useState<'24h' | 'week' | 'month'>('24h');
@@ -176,19 +177,10 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
   };
 
   useEffect(() => {
-    const platformCodes = displayPlatforms.map((platform) => platform.code);
-    const initialLoadingState = platformCodes.reduce((acc, platform) => {
-      acc[platform] = true;
-      return acc;
-    }, {} as Record<PlatformType, boolean>);
-
-    setLoading(initialLoadingState);
-  }, [displayPlatforms]);
-
-  useEffect(() => {
     const fetchData = async () => {
+      const platformCodes = displayPlatforms.map((platform) => platform.code);
+
       try {
-        const platformCodes = displayPlatforms.map((platform) => platform.code);
         const response = await fetchMultiPlatformData(platformCodes);
 
         let loadedCount = 0;
@@ -221,12 +213,13 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
         }
       } catch (error) {
         console.error('Error fetching platform data:', error);
-        const platformCodes = displayPlatforms.map((platform) => platform.code);
-        const updatedLoadingState = { ...loading };
-        platformCodes.forEach((platform) => {
-          updatedLoadingState[platform] = false;
+        setLoading((prev) => {
+          const next = { ...prev };
+          platformCodes.forEach((platform) => {
+            next[platform] = false;
+          });
+          return next;
         });
-        setLoading(updatedLoadingState);
       }
     };
 
@@ -255,10 +248,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       }
     };
 
-    if (allDataLoaded) {
-      getAnalysis();
-    }
-  }, [allDataLoaded]);
+    getAnalysis();
+  }, []);
 
   useEffect(() => {
     const getPlatformComparison = async () => {
@@ -279,10 +270,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       }
     };
 
-    if (allDataLoaded) {
-      getPlatformComparison();
-    }
-  }, [allDataLoaded]);
+    getPlatformComparison();
+  }, []);
 
   useEffect(() => {
     const getCrossPlatform = async () => {
@@ -302,10 +291,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       }
     };
 
-    if (allDataLoaded) {
-      getCrossPlatform();
-    }
-  }, [allDataLoaded]);
+    getCrossPlatform();
+  }, []);
 
   useEffect(() => {
     if (allDataLoaded && Object.keys(trendingData).length > 0) {
@@ -334,10 +321,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       </div>
 
       <div className="p-6">
-        {analysisData.isLoading ? (
-          <div className="flex justify-center py-8">
-            <LoadingSpinner size="md" />
-          </div>
+        {analysisData.isLoading && analysisData.hotKeywords.length === 0 ? (
+          <KeywordChipsSkeleton label={t('analysis.processing')} />
         ) : analysisData.hotKeywords.length === 0 ? (
           <div className="text-center py-8 text-gray-500 dark:text-gray-400">{t('hotKeywords.empty')}</div>
         ) : (
@@ -371,10 +356,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       </div>
 
       <div className="p-6">
-        {analysisData.isLoading ? (
-          <div className="flex justify-center py-8">
-            <LoadingSpinner size="md" />
-          </div>
+        {analysisData.isLoading && analysisData.topicDistribution.length === 0 ? (
+          <TopicDistributionSkeleton label={t('analysis.processing')} />
         ) : analysisData.topicDistribution.length === 0 ? (
           <div className="text-center py-8 text-gray-500 dark:text-gray-400">{t('topicDistribution.empty')}</div>
         ) : (
@@ -440,10 +423,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       </div>
 
       <div className="p-6">
-        {platformComparisonData.isLoading ? (
-          <div className="flex justify-center py-8">
-            <LoadingSpinner size="md" />
-          </div>
+        {platformComparisonData.isLoading && platformComparisonData.platformRankings.length === 0 ? (
+          <PlatformRankingsSkeleton label={t('analysis.processing')} />
         ) : platformComparisonData.platformRankings.length === 0 ? (
           <div className="text-center py-8 text-gray-500 dark:text-gray-400">{t('platformRankings.empty')}</div>
         ) : (
@@ -522,10 +503,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
       </div>
 
       <div className="p-6">
-        {platformComparisonData.isLoading ? (
-          <div className="flex justify-center py-8">
-            <LoadingSpinner size="md" />
-          </div>
+        {platformComparisonData.isLoading && platformComparisonData.platformRankings.length === 0 ? (
+          <TimeDistributionSkeleton label={t('analysis.processing')} />
         ) : (
           <div className="flex flex-col gap-8">
             <div>
@@ -580,10 +559,8 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
   const renderCrossPlatformTopics = () => (
     <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-card overflow-hidden border border-gray-100 dark:border-gray-700">
       <div className="divide-y divide-gray-100 dark:divide-gray-700">
-        {crossPlatformData.isLoading ? (
-          <div className="p-12 flex justify-center">
-            <LoadingSpinner size="lg" />
-          </div>
+        {crossPlatformData.isLoading && crossPlatformData.commonTopics.length === 0 ? (
+          <CrossPlatformTopicsSkeleton label={t('crossPlatform.loadingTitle')} />
         ) : crossPlatformData.commonTopics.length === 0 ? (
           <div className="p-12 text-center">
             <p className="text-gray-500 dark:text-gray-400">{t('crossPlatform.empty')}</p>
@@ -695,7 +672,7 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
   return (
     <>
       <section className="mb-16 py-8">
-        <HeroSwiper />
+        <HeroSwiper initialTrendingData={initialTrendingData} />
       </section>
 
       {settings.showHotSummary && <HotSummary initialData={initialSummary} />}
@@ -711,13 +688,17 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
           </Link>
         </div>
 
-        <motion.div variants={containerVariants} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayPlatforms.map((platform, index) => (
-            <motion.div key={platform.code} variants={itemVariants}>
-              <PlatformCard platform={platform} index={index} trendingItems={trendingData[platform.code] || []} maxItems={settings?.newsDisplayCount || 10} />
-            </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayPlatforms.map((platform) => (
+            <div key={platform.code}>
+              {loading[platform.code] ? (
+                <PlatformCardSkeleton />
+              ) : (
+                <PlatformCard platform={platform} trendingItems={trendingData[platform.code] || []} maxItems={settings?.newsDisplayCount || 10} />
+              )}
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       <section className="mb-24">
@@ -725,15 +706,7 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{t('wordCloud.title')}</h2>
         </div>
 
-        {allDataLoaded ? (
-          <WordCloudVisualization trendingData={trendingData} />
-        ) : (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-card p-12 flex flex-col items-center justify-center border border-gray-100 dark:border-gray-700">
-            <LoadingSpinner size="lg" className="mb-4" />
-            <p className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">{t('wordCloud.generating')}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{t('wordCloud.generatingDesc', { count: PLATFORMS.length })}</p>
-          </div>
-        )}
+        <WordCloudVisualization trendingData={trendingData} />
       </section>
 
       <section className="mb-24">
@@ -749,8 +722,7 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
             </div>
           )}
 
-          {allDataLoaded && (
-            <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-3 flex-wrap">
               <div className="flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
                 <button
                   onClick={() => setAnalysisView('topics')}
@@ -789,28 +761,24 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
                   </svg>
                 </button>
               </div>
-            </div>
-          )}
+          </div>
         </div>
 
-        {!allDataLoaded ? (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-card p-12 flex flex-col items-center justify-center border border-gray-100 dark:border-gray-700">
-            <LoadingSpinner size="lg" className="mb-4" />
-            <p className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">{t('analysis.processing')}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{t('analysis.processingDesc', { count: PLATFORMS.length })}</p>
+        {analysisView === 'topics' && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">{renderHotKeywords()}{renderTopicDistribution()}</div>}
+        {analysisView === 'platforms' && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">{renderPlatformRankings()}{renderTimeDistribution()}</div>}
+        {analysisView === 'visualization' && (
+          <div className="space-y-6">
+            <TrendVisualization
+              trendingData={trendingData}
+              timeRange={timeRange}
+              isLoading={displayPlatforms.some((platform) => loading[platform.code])}
+            />
+            <TrendPrediction
+              trendingData={trendingData}
+              isLoading={displayPlatforms.some((platform) => loading[platform.code])}
+            />
+            <TopicHeatVisualization />
           </div>
-        ) : (
-          <>
-            {analysisView === 'topics' && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">{renderHotKeywords()}{renderTopicDistribution()}</div>}
-            {analysisView === 'platforms' && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">{renderPlatformRankings()}{renderTimeDistribution()}</div>}
-            {analysisView === 'visualization' && (
-              <div className="space-y-6">
-                <TrendVisualization trendingData={trendingData} timeRange={timeRange} />
-                <TrendPrediction trendingData={trendingData} />
-                <TopicHeatVisualization />
-              </div>
-            )}
-          </>
         )}
       </section>
 
@@ -822,15 +790,7 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
           </h2>
         </div>
 
-        {allDataLoaded ? (
-          renderCrossPlatformTopics()
-        ) : (
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-card p-12 flex flex-col items-center justify-center border border-gray-100 dark:border-gray-700">
-            <LoadingSpinner size="lg" className="mb-4" />
-            <p className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">{t('crossPlatform.loadingTitle')}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{t('crossPlatform.loadingDesc')}</p>
-          </div>
-        )}
+        {renderCrossPlatformTopics()}
       </section>
 
       <AnimatePresence>

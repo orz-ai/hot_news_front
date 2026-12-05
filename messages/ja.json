@@ -22,6 +22,213 @@
     "latest": "最新",
     "backToTop": "トップに戻る"
   },
+  "apiDocs": {
+    "title": "ホットニュース速報 オープンAPI",
+    "description": "すべてのエンドポイントを直接呼び出せます。JSONを返し、クロスオリジンアクセスにも対応しています。",
+    "swagger": "Swaggerドキュメント",
+    "openApiJson": "OpenAPI JSON",
+    "mcpDocs": "MCPドキュメント",
+    "cards": {
+      "baseUrl": "ベースURL",
+      "auth": "認証方式",
+      "noAuth": "認証不要",
+      "responseFormat": "レスポンス形式"
+    },
+    "endpointList": "エンドポイント一覧",
+    "groups": {
+      "hotLists": "トレンドランキング",
+      "analysis": "トレンド分析",
+      "aiSummary": "AI要約",
+      "tools": "ユーティリティ",
+      "system": "システム"
+    },
+    "onlineDebugger": "REST APIプレイグラウンド",
+    "parameters": {
+      "title": "リクエストパラメータ",
+      "empty": "このエンドポイントにはパラメータが不要です。",
+      "required": "必須",
+      "date": {
+        "label": "日付",
+        "description": "形式はYYYY-MM-DDです。空欄の場合は今日を指定します。"
+      },
+      "refresh": {
+        "label": "強制更新",
+        "description": "キャッシュデータを再計算します。通常の呼び出しでは空欄にしてください。",
+        "options": {
+          "defaultFalse": "デフォルト（false）",
+          "true": "true",
+          "false": "false"
+        }
+      },
+      "platforms": {
+        "label": "プラットフォームコード",
+        "description": "複数のプラットフォームはカンマで区切ります。"
+      },
+      "platform": {
+        "label": "プラットフォームコード",
+        "description": "例：baidu、weibo、zhihu、github。"
+      },
+      "keyword": {
+        "label": "キーワード",
+        "description": "検索するトレンドキーワード。"
+      },
+      "limit": {
+        "label": "取得件数",
+        "description": "返す結果の最大件数。"
+      },
+      "type": {
+        "label": "分析タイプ",
+        "description": "返す分析軸を選択します。",
+        "options": {
+          "main": "main · テーマ分析",
+          "platform": "platform · プラットフォーム比較",
+          "cross": "cross · クロスプラットフォームトレンド",
+          "advanced": "advanced · 高度な分析"
+        }
+      },
+      "category": {
+        "label": "カテゴリ",
+        "description": "例：テクノロジー、エンターテインメント、金融。",
+        "categoryExample": "テクノロジー"
+      },
+      "keyword_count": {
+        "label": "キーワード数",
+        "description": "デフォルトでは200件のキーワードを返します。"
+      },
+      "time_range": {
+        "label": "予測期間",
+        "description": "予測の対象となる期間。",
+        "options": {
+          "24h": "24時間",
+          "7d": "7日間",
+          "30d": "30日間"
+        }
+      },
+      "url": {
+        "label": "ウェブサイトURL",
+        "description": "完全なHTTPまたはHTTPSアドレスを指定してください。"
+      }
+    },
+    "endpoints": {
+      "platform-news": {
+        "name": "単一プラットフォームのランキング",
+        "description": "指定したプラットフォームの一日分の完全なランキングを取得します。"
+      },
+      "all-news": {
+        "name": "全プラットフォームのランキング",
+        "description": "対応するすべてのプラットフォームのランキングを一度に返します。"
+      },
+      "multi-news": {
+        "name": "複数プラットフォームのランキング",
+        "description": "指定した複数プラットフォームのランキングを一度に取得します。"
+      },
+      "search-news": {
+        "name": "トレンド検索",
+        "description": "1つまたは複数のプラットフォームのトレンドタイトルをキーワードで検索します。"
+      },
+      "trend-analysis": {
+        "name": "トピックトレンド分析",
+        "description": "人気キーワード、トピック分布、関連トピックグループを返します。"
+      },
+      "platform-comparison": {
+        "name": "プラットフォーム比較",
+        "description": "各プラットフォームの熱度、データ量、更新頻度を比較します。"
+      },
+      "cross-platform": {
+        "name": "クロスプラットフォームトレンド",
+        "description": "複数のプラットフォームに同時に現れるトレンドトピックを検出します。"
+      },
+      "advanced-analysis": {
+        "name": "高度な分析",
+        "description": "キーワード、感情、トレンドの変化などの高度な分析を取得します。"
+      },
+      "prediction": {
+        "name": "トレンド予測",
+        "description": "履歴データに基づいてトレンドトピックの展開を予測します。"
+      },
+      "keyword-cloud": {
+        "name": "キーワードクラウド",
+        "description": "重みとカテゴリで整理したトレンドキーワードを返します。"
+      },
+      "data-visualization": {
+        "name": "可視化データ",
+        "description": "トピック熱度分布などのフロントエンド可視化データを取得します。"
+      },
+      "trend-forecast": {
+        "name": "トレンド推移予測",
+        "description": "指定した期間のトレンドと予測データを取得します。"
+      },
+      "hot-summary": {
+        "name": "デイリートレンド要約",
+        "description": "指定日のAI生成によるネット全体のトレンド要約を取得します。"
+      },
+      "latest-summary": {
+        "name": "最新トレンド要約",
+        "description": "現在利用可能な最新のトレンド要約を取得します。"
+      },
+      "website-meta": {
+        "name": "ウェブサイトメタデータ",
+        "description": "公開ウェブページのタイトル、説明、Open Graph、アイコン情報を読み取ります。"
+      },
+      "health": {
+        "name": "ヘルスチェック",
+        "description": "APIサービスが正常に稼働しているか確認します。"
+      }
+    },
+    "request": {
+      "preview": "リクエストプレビュー",
+      "requestUrl": "リクエストURL",
+      "send": "リクエストを送信",
+      "sending": "送信中...",
+      "missingRequired": "すべての必須パラメータを入力してください。",
+      "response": "レスポンス",
+      "copied": "コピーしました",
+      "copy": "コピー",
+      "copyResponse": "レスポンスをコピー",
+      "copyFailed": "コピーに失敗しました。手動で選択してください",
+      "emptyResponse": "リクエストを送信すると、JSONレスポンスがここに表示されます。",
+      "timeout": "リクエストが30秒を超えたため、自動的にキャンセルされました。",
+      "failed": "リクエストに失敗しました。後でもう一度お試しください。"
+    },
+    "mcp": {
+      "title": "MCPドキュメント",
+      "description": "Streamable HTTP経由で、リモートMCP対応のAIクライアントにトレンドデータを接続します。",
+      "badge": "読み取り専用 · Streamable HTTP",
+      "serverUrl": "MCPサーバーURL",
+      "clientConfig": "クライアント設定例",
+      "curlExample": "cURL：Weiboの上位5件を取得",
+      "configHint": "クライアント設定の形式は製品によって異なり、リモートStreamable HTTPへの対応が必要です。セルフホスト環境でトークンを設定した場合は、クライアントのリクエストヘッダーに<code>Authorization: Bearer TOKEN</code>を設定してください。",
+      "toolsTitle": "利用可能なツール",
+      "table": {
+        "tool": "ツール",
+        "purpose": "用途",
+        "parameters": "パラメータ"
+      },
+      "tools": {
+        "list_platforms": {
+          "description": "利用可能なプラットフォームコードを一覧表示します。",
+          "params": "パラメータなし"
+        },
+        "get_hot_news": {
+          "description": "指定したプラットフォームのランキングを取得します。",
+          "params": "platform（必須）、date、limit"
+        },
+        "search_hot_news": {
+          "description": "タイトルのキーワードでランキングを検索します。",
+          "params": "keyword（必須）、platform、date、limit"
+        },
+        "get_cross_platform_topics": {
+          "description": "生成済みのクロスプラットフォーム分析を取得します。",
+          "params": "date、limit"
+        },
+        "get_hot_summary": {
+          "description": "保存済みのAIトレンド要約を取得します。",
+          "params": "date。空欄の場合は最新の要約を返します"
+        }
+      },
+      "footnote": "日付形式はYYYY-MM-DDで、デフォルトはUTCです。limitの範囲は1〜50です。履歴ランキングはその日の最後に成功したクロール結果です。分析や要約がまだ生成されていない場合は、結果なしを返します。"
+    }
+  },
   "languageSwitcher": {
     "label": "言語を切り替える"
   },
@@ -98,7 +305,8 @@
     "missionTitle": "私たちの使命",
     "mission": "情報過多の時代において、人々は断片化された情報に埋もれがちです。ホットニュース速報は、主要プラットフォームの人気コンテンツを効率よく取得し、時間を節約しながら重要な情報を見逃さないよう支援します。",
     "platformsTitle": "対応プラットフォーム",
-    "platforms": "現在、ソーシャルメディア、ニュース、技術コミュニティ、動画サイトなど17の主要プラットフォームに対応しています。各プラットフォームの内容は30分ごとに更新されます。",
+    "platforms": "ソーシャルメディア、ニュース、技術コミュニティ、金融、動画サイトなど、さまざまな主要プラットフォームに対応しています。各プラットフォームの内容は定期的に更新されます。",
+    "updateInterval": "更新間隔",
     "apiTitle": "API サービス",
     "api": "開発者が各プラットフォームのトレンドデータを取得できる RESTful API を提供しています。使いやすく、CORS に対応しており、詳細な使い方はホームページをご確認ください。",
     "privacyTitle": "プライバシーについて",
@@ -419,6 +627,7 @@
       "timeline": "Timeline"
     },
     "selectPlatform": "Select platforms:",
+    "empty": "表示できるデータがありません",
     "heatmap": {
       "title": "Topic heat distribution",
       "showTopicWords": "Show {count} topic words",

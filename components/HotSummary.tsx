@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import LoadingSpinner from './LoadingSpinner';
+import { HotSummarySkeleton } from './ContentSkeleton';
 import LocalTime from './LocalTime';
 import { fetchHotSummary } from '@/utils/api';
 import { HotSummaryResponse } from '@/types';
@@ -152,11 +152,7 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
 
         <div className="px-6 py-6 md:px-8">
           {isLoading ? (
-            <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl bg-white/70 px-6 py-12 text-center dark:bg-gray-800/60">
-              <LoadingSpinner size="lg" className="mb-4" />
-              <p className="text-lg font-medium text-gray-800 dark:text-gray-100">{t('loadingTitle')}</p>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{t('loadingDesc')}</p>
-            </div>
+            <HotSummarySkeleton label={t('loadingTitle')} />
           ) : hasError ? (
             <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl bg-white/70 px-6 py-12 text-center dark:bg-gray-800/60">
               <p className="text-lg font-medium text-gray-800 dark:text-gray-100">{t('errorTitle')}</p>

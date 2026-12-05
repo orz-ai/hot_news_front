@@ -1,24 +1,22 @@
 "use client";
 
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlatformInfo, TrendingItem as TrendingItemType } from '../types';
 import { fetchMultiPlatformData } from '../utils/api';
-import LoadingSpinner from './LoadingSpinner';
+import { TrendingListSkeleton } from './ContentSkeleton';
 import LocalTime from './LocalTime';
 import PlatformIcon from './PlatformIcon';
 import RankBadge from './RankBadge';
 
 interface PlatformCardProps {
   platform: PlatformInfo;
-  index: number;
   trendingItems?: TrendingItemType[];
   maxItems?: number;
 }
 
-export default function PlatformCard({ platform, index, trendingItems: propTrendingItems, maxItems = 10 }: PlatformCardProps) {
+export default function PlatformCard({ platform, trendingItems: propTrendingItems, maxItems = 10 }: PlatformCardProps) {
   const [trendingItems, setTrendingItems] = useState<TrendingItemType[]>(() => propTrendingItems?.slice(0, maxItems) ?? []);
   const [loading, setLoading] = useState(propTrendingItems ? false : true);
   const t = useTranslations('platformCard');
@@ -51,12 +49,7 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
 
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
-      className="bg-white dark:bg-gray-800 rounded-xl shadow-card overflow-hidden h-[440px] border border-gray-100 dark:border-gray-700 transform hover:-translate-y-1 hover:shadow-elevated transition-all duration-300"
-    >
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-card overflow-hidden h-[440px] border border-gray-100 dark:border-gray-700 transition-shadow duration-200 hover:shadow-elevated">
       <div className="h-full flex flex-col">
         <div className="px-6 pt-6 pb-0 flex-1 min-h-0 flex flex-col">
           <div className="flex items-center justify-between mb-3 gap-3">
@@ -77,9 +70,7 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
 
           <div className="mt-2 flex-1 min-h-0 overflow-y-auto overscroll-y-auto custom-scrollbar">
             {loading ? (
-              <div className="flex justify-center items-center py-4">
-                <LoadingSpinner size="sm" />
-              </div>
+              <TrendingListSkeleton label={t('noData')} rows={Math.min(maxItems, 8)} />
             ) : trendingItems.length > 0 ? (
               <div className="space-y-1">
                 {trendingItems.map((item, idx) => (
@@ -102,7 +93,7 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
           </Link>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

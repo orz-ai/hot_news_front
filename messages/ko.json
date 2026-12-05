@@ -22,6 +22,213 @@
     "latest": "최신",
     "backToTop": "맨 위로"
   },
+  "apiDocs": {
+    "title": "핫뉴스 브리핑 오픈 API",
+    "description": "모든 엔드포인트를 바로 호출할 수 있으며 JSON을 반환하고 교차 출처 요청을 지원합니다.",
+    "swagger": "Swagger 문서",
+    "openApiJson": "OpenAPI JSON",
+    "mcpDocs": "MCP 문서",
+    "cards": {
+      "baseUrl": "기본 URL",
+      "auth": "인증 방식",
+      "noAuth": "인증 불필요",
+      "responseFormat": "응답 형식"
+    },
+    "endpointList": "엔드포인트 목록",
+    "groups": {
+      "hotLists": "인기 목록",
+      "analysis": "트렌드 분석",
+      "aiSummary": "AI 요약",
+      "tools": "유틸리티",
+      "system": "시스템"
+    },
+    "onlineDebugger": "REST API 플레이그라운드",
+    "parameters": {
+      "title": "요청 매개변수",
+      "empty": "이 엔드포인트에는 매개변수가 필요하지 않습니다.",
+      "required": "필수",
+      "date": {
+        "label": "날짜",
+        "description": "형식은 YYYY-MM-DD입니다. 비워 두면 오늘을 사용합니다."
+      },
+      "refresh": {
+        "label": "강제 새로고침",
+        "description": "캐시된 데이터를 다시 계산합니다. 일반 호출에서는 비워 두세요.",
+        "options": {
+          "defaultFalse": "기본값 (false)",
+          "true": "true",
+          "false": "false"
+        }
+      },
+      "platforms": {
+        "label": "플랫폼 코드",
+        "description": "여러 플랫폼은 쉼표로 구분하세요."
+      },
+      "platform": {
+        "label": "플랫폼 코드",
+        "description": "예: baidu, weibo, zhihu, github."
+      },
+      "keyword": {
+        "label": "키워드",
+        "description": "검색할 트렌드 키워드입니다."
+      },
+      "limit": {
+        "label": "결과 수",
+        "description": "반환할 최대 결과 수입니다."
+      },
+      "type": {
+        "label": "분석 유형",
+        "description": "반환할 분석 차원을 선택하세요.",
+        "options": {
+          "main": "main · 토픽 분석",
+          "platform": "platform · 플랫폼 비교",
+          "cross": "cross · 교차 플랫폼 트렌드",
+          "advanced": "advanced · 고급 분석"
+        }
+      },
+      "category": {
+        "label": "카테고리",
+        "description": "예: 기술, 엔터테인먼트, 금융.",
+        "categoryExample": "기술"
+      },
+      "keyword_count": {
+        "label": "키워드 수",
+        "description": "기본적으로 200개의 키워드를 반환합니다."
+      },
+      "time_range": {
+        "label": "예측 범위",
+        "description": "예측이 다루는 시간 범위입니다.",
+        "options": {
+          "24h": "24시간",
+          "7d": "7일",
+          "30d": "30일"
+        }
+      },
+      "url": {
+        "label": "웹사이트 URL",
+        "description": "전체 HTTP 또는 HTTPS 주소여야 합니다."
+      }
+    },
+    "endpoints": {
+      "platform-news": {
+        "name": "단일 플랫폼 인기 목록",
+        "description": "지정한 플랫폼의 특정 날짜 전체 인기 목록을 가져옵니다."
+      },
+      "all-news": {
+        "name": "전체 플랫폼 인기 목록",
+        "description": "지원하는 모든 플랫폼의 인기 목록을 한 번에 반환합니다."
+      },
+      "multi-news": {
+        "name": "다중 플랫폼 인기 목록",
+        "description": "여러 지정 플랫폼의 인기 목록을 한 번에 가져옵니다."
+      },
+      "search-news": {
+        "name": "트렌드 검색",
+        "description": "하나 이상의 플랫폼에서 키워드로 인기 제목을 검색합니다."
+      },
+      "trend-analysis": {
+        "name": "토픽 트렌드 분석",
+        "description": "인기 키워드, 토픽 분포 및 관련 토픽 그룹을 반환합니다."
+      },
+      "platform-comparison": {
+        "name": "플랫폼 비교",
+        "description": "플랫폼별 인기도, 데이터 양 및 업데이트 빈도를 비교합니다."
+      },
+      "cross-platform": {
+        "name": "교차 플랫폼 트렌드",
+        "description": "여러 플랫폼에 동시에 나타나는 인기 토픽을 찾습니다."
+      },
+      "advanced-analysis": {
+        "name": "고급 분석",
+        "description": "키워드, 감정 및 트렌드 변화 등 고급 분석을 가져옵니다."
+      },
+      "prediction": {
+        "name": "트렌드 예측",
+        "description": "과거 데이터를 기반으로 인기 토픽의 발전 추세를 예측합니다."
+      },
+      "keyword-cloud": {
+        "name": "키워드 클라우드",
+        "description": "가중치와 카테고리별로 정리된 인기 키워드를 반환합니다."
+      },
+      "data-visualization": {
+        "name": "시각화 데이터",
+        "description": "토픽 인기도 분포 등 프런트엔드 시각화 데이터를 가져옵니다."
+      },
+      "trend-forecast": {
+        "name": "트렌드 변화 예측",
+        "description": "지정한 기간의 트렌드 및 예측 데이터를 가져옵니다."
+      },
+      "hot-summary": {
+        "name": "일일 인기 요약",
+        "description": "지정한 날짜의 AI 생성 전체 웹 인기 요약을 가져옵니다."
+      },
+      "latest-summary": {
+        "name": "최신 인기 요약",
+        "description": "현재 가장 최신 인기 요약을 가져옵니다."
+      },
+      "website-meta": {
+        "name": "웹사이트 메타데이터",
+        "description": "공개 웹페이지의 제목, 설명, Open Graph 및 아이콘 정보를 읽습니다."
+      },
+      "health": {
+        "name": "상태 확인",
+        "description": "API 서비스가 정상적으로 실행 중인지 확인합니다."
+      }
+    },
+    "request": {
+      "preview": "요청 미리보기",
+      "requestUrl": "요청 URL",
+      "send": "요청 보내기",
+      "sending": "요청 중...",
+      "missingRequired": "먼저 모든 필수 매개변수를 입력하세요.",
+      "response": "응답 결과",
+      "copied": "복사됨",
+      "copy": "복사",
+      "copyResponse": "응답 복사",
+      "copyFailed": "복사하지 못했습니다. 직접 선택하세요",
+      "emptyResponse": "요청을 보내면 JSON 응답이 여기에 표시됩니다.",
+      "timeout": "요청이 30초를 초과하여 자동으로 취소되었습니다.",
+      "failed": "요청에 실패했습니다. 나중에 다시 시도하세요."
+    },
+    "mcp": {
+      "title": "MCP 문서",
+      "description": "Streamable HTTP를 통해 원격 MCP를 지원하는 AI 클라이언트에 인기 데이터를 연결합니다.",
+      "badge": "읽기 전용 · Streamable HTTP",
+      "serverUrl": "MCP 서버 URL",
+      "clientConfig": "클라이언트 설정 예시",
+      "curlExample": "cURL: Weibo 상위 5개 가져오기",
+      "configHint": "클라이언트 설정 형식은 제품마다 다르며 원격 Streamable HTTP를 지원해야 합니다. 자체 호스팅 배포에서 토큰을 설정했다면 클라이언트 요청 헤더에 <code>Authorization: Bearer TOKEN</code>을 설정하세요.",
+      "toolsTitle": "사용 가능한 도구",
+      "table": {
+        "tool": "도구",
+        "purpose": "용도",
+        "parameters": "매개변수"
+      },
+      "tools": {
+        "list_platforms": {
+          "description": "사용 가능한 플랫폼 코드를 나열합니다.",
+          "params": "매개변수 없음"
+        },
+        "get_hot_news": {
+          "description": "지정한 플랫폼의 인기 목록을 가져옵니다.",
+          "params": "platform(필수), date, limit"
+        },
+        "search_hot_news": {
+          "description": "제목 키워드로 인기 목록을 검색합니다.",
+          "params": "keyword(필수), platform, date, limit"
+        },
+        "get_cross_platform_topics": {
+          "description": "생성된 교차 플랫폼 인기 분석을 가져옵니다.",
+          "params": "date, limit"
+        },
+        "get_hot_summary": {
+          "description": "저장된 AI 인기 요약을 가져옵니다.",
+          "params": "date; 비워 두면 최신 요약 반환"
+        }
+      },
+      "footnote": "날짜 형식은 YYYY-MM-DD이며 기본값은 UTC입니다. limit 범위는 1~50입니다. 과거 인기 목록은 해당 날짜의 마지막 성공 크롤링 결과입니다. 분석이나 요약이 아직 생성되지 않은 경우 결과 없음이 반환됩니다."
+    }
+  },
   "languageSwitcher": {
     "label": "언어 변경"
   },
@@ -98,7 +305,8 @@
     "missionTitle": "우리의 미션",
     "mission": "정보 과잉 시대에 사람들은 파편화된 콘텐츠에 쉽게 묻히곤 합니다. 핫뉴스 브리핑은 여러 플랫폼의 인기 콘텐츠를 효율적으로 확인하여 시간을 절약하고 중요한 정보를 놓치지 않도록 돕고자 합니다.",
     "platformsTitle": "지원 플랫폼",
-    "platforms": "현재 소셜 미디어, 뉴스, 기술 커뮤니티, 동영상 플랫폼 등 17개 주요 플랫폼의 인기 콘텐츠를 지원합니다. 각 플랫폼의 내용은 30분마다 업데이트됩니다.",
+    "platforms": "소셜 미디어, 뉴스, 기술 커뮤니티, 금융, 동영상 플랫폼 등 다양한 주요 플랫폼을 지원합니다. 각 플랫폼의 콘텐츠는 정기적으로 업데이트됩니다.",
+    "updateInterval": "업데이트 주기",
     "apiTitle": "API 서비스",
     "api": "개발자가 각 플랫폼의 트렌드 데이터를 가져올 수 있도록 RESTful API를 제공합니다. 사용이 간단하고 CORS를 지원하며, 자세한 사용 방법은 홈페이지를 참고하세요.",
     "privacyTitle": "개인정보 안내",
@@ -419,6 +627,7 @@
       "timeline": "Timeline"
     },
     "selectPlatform": "Select platforms:",
+    "empty": "표시할 시각화 데이터가 없습니다",
     "heatmap": {
       "title": "Topic heat distribution",
       "showTopicWords": "Show {count} topic words",

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { TopicHeatDistribution } from '../types';
 import { fetchDataVisualization } from '../utils/api';
-import LoadingSpinner from './LoadingSpinner';
+import { TopicHeatSkeleton } from './ContentSkeleton';
 import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
@@ -50,9 +49,7 @@ export default function TopicHeatVisualization() {
       <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-6">{t('title')}</h3>
 
       {loading ? (
-        <div className="flex justify-center items-center py-20">
-          <LoadingSpinner size="lg" />
-        </div>
+        <TopicHeatSkeleton label={t('title')} />
       ) : error ? (
         <div className="flex justify-center items-center py-20 text-red-500">{error}</div>
       ) : !data || data.keywords.length === 0 ? (
@@ -141,7 +138,7 @@ export default function TopicHeatVisualization() {
                                   {formatHeatValue(value)}
                                 </div>
                                 <div className="w-full h-1 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                                  <motion.div initial={{ width: 0 }} animate={{ width: `${(value / maxHeatValue) * 100}%` }} transition={{ duration: 0.8, ease: 'easeOut' }} className="h-full" style={{ backgroundColor: getPlatformColor(colIndex) }} />
+                                  <div className="h-full" style={{ width: `${(value / maxHeatValue) * 100}%`, backgroundColor: getPlatformColor(colIndex) }} />
                                 </div>
                               </>
                             ) : (

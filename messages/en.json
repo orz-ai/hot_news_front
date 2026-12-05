@@ -22,6 +22,213 @@
     "latest": "Latest",
     "backToTop": "Back to top"
   },
+  "apiDocs": {
+    "title": "Hot News Digest Open API",
+    "description": "Every endpoint is ready to use, returns JSON, and supports cross-origin requests.",
+    "swagger": "Swagger docs",
+    "openApiJson": "OpenAPI JSON",
+    "mcpDocs": "MCP documentation",
+    "cards": {
+      "baseUrl": "Base URL",
+      "auth": "Authentication",
+      "noAuth": "No authentication",
+      "responseFormat": "Response format"
+    },
+    "endpointList": "Endpoints",
+    "groups": {
+      "hotLists": "Hot lists",
+      "analysis": "Trend analysis",
+      "aiSummary": "AI summaries",
+      "tools": "Utilities",
+      "system": "System"
+    },
+    "onlineDebugger": "REST API playground",
+    "parameters": {
+      "title": "Request parameters",
+      "empty": "This endpoint does not require any parameters.",
+      "required": "Required",
+      "date": {
+        "label": "Date",
+        "description": "Format: YYYY-MM-DD. Leave empty for today."
+      },
+      "refresh": {
+        "label": "Force refresh",
+        "description": "Recalculates cached data. Leave empty for normal requests.",
+        "options": {
+          "defaultFalse": "Default (false)",
+          "true": "true",
+          "false": "false"
+        }
+      },
+      "platforms": {
+        "label": "Platform codes",
+        "description": "Separate multiple platforms with commas."
+      },
+      "platform": {
+        "label": "Platform code",
+        "description": "For example: baidu, weibo, zhihu, github."
+      },
+      "keyword": {
+        "label": "Keyword",
+        "description": "The trending keyword to search for."
+      },
+      "limit": {
+        "label": "Result limit",
+        "description": "Maximum number of results to return."
+      },
+      "type": {
+        "label": "Analysis type",
+        "description": "Choose the analysis dimension to return.",
+        "options": {
+          "main": "main · Topic analysis",
+          "platform": "platform · Platform comparison",
+          "cross": "cross · Cross-platform trends",
+          "advanced": "advanced · Advanced analysis"
+        }
+      },
+      "category": {
+        "label": "Category",
+        "description": "For example: technology, entertainment, finance.",
+        "categoryExample": "technology"
+      },
+      "keyword_count": {
+        "label": "Keyword count",
+        "description": "Returns 200 keywords by default."
+      },
+      "time_range": {
+        "label": "Forecast range",
+        "description": "The time range covered by the forecast.",
+        "options": {
+          "24h": "24 hours",
+          "7d": "7 days",
+          "30d": "30 days"
+        }
+      },
+      "url": {
+        "label": "Website URL",
+        "description": "Must be a complete HTTP or HTTPS URL."
+      }
+    },
+    "endpoints": {
+      "platform-news": {
+        "name": "Single-platform hot list",
+        "description": "Fetch the complete hot list for a platform on a given day."
+      },
+      "all-news": {
+        "name": "All-platform hot lists",
+        "description": "Return hot lists from every supported platform in one request."
+      },
+      "multi-news": {
+        "name": "Multi-platform hot lists",
+        "description": "Fetch hot lists from several specified platforms in one request."
+      },
+      "search-news": {
+        "name": "Search trends",
+        "description": "Search trending titles on one or more platforms by keyword."
+      },
+      "trend-analysis": {
+        "name": "Topic trend analysis",
+        "description": "Return popular keywords, topic distribution, and related topic groups."
+      },
+      "platform-comparison": {
+        "name": "Platform comparison",
+        "description": "Compare heat, data volume, and update frequency across platforms."
+      },
+      "cross-platform": {
+        "name": "Cross-platform trends",
+        "description": "Find trending topics that appear on multiple platforms."
+      },
+      "advanced-analysis": {
+        "name": "Advanced analysis",
+        "description": "Get advanced analysis covering keywords, sentiment, and trend evolution."
+      },
+      "prediction": {
+        "name": "Trend prediction",
+        "description": "Predict trending-topic development based on historical data."
+      },
+      "keyword-cloud": {
+        "name": "Keyword cloud",
+        "description": "Return trending keywords organized by weight and category."
+      },
+      "data-visualization": {
+        "name": "Visualization data",
+        "description": "Get data for frontend visualizations such as topic heat distribution."
+      },
+      "trend-forecast": {
+        "name": "Trend evolution forecast",
+        "description": "Get trend and forecast data for a specified time range."
+      },
+      "hot-summary": {
+        "name": "Daily hot summary",
+        "description": "Get the AI-generated web-wide hot summary for a specified date."
+      },
+      "latest-summary": {
+        "name": "Latest hot summary",
+        "description": "Get the latest available hot summary."
+      },
+      "website-meta": {
+        "name": "Website metadata",
+        "description": "Read the title, description, Open Graph data, and icon from a public web page."
+      },
+      "health": {
+        "name": "Health check",
+        "description": "Check whether the API service is running normally."
+      }
+    },
+    "request": {
+      "preview": "Request preview",
+      "requestUrl": "Request URL",
+      "send": "Send request",
+      "sending": "Sending...",
+      "missingRequired": "Fill in all required parameters first.",
+      "response": "Response",
+      "copied": "Copied",
+      "copy": "Copy",
+      "copyResponse": "Copy response",
+      "copyFailed": "Copy failed. Select the text manually",
+      "emptyResponse": "The JSON response will appear here after you send a request.",
+      "timeout": "The request exceeded 30 seconds and was canceled.",
+      "failed": "The request failed. Please try again later."
+    },
+    "mcp": {
+      "title": "MCP documentation",
+      "description": "Connect trending data to AI clients that support remote MCP over Streamable HTTP.",
+      "badge": "Read-only · Streamable HTTP",
+      "serverUrl": "MCP server URL",
+      "clientConfig": "Client configuration example",
+      "curlExample": "cURL: get the top 5 Weibo trends",
+      "configHint": "Client configuration formats vary by product and must support remote Streamable HTTP. If you configured a token for a self-hosted deployment, set <code>Authorization: Bearer TOKEN</code> in the client request headers.",
+      "toolsTitle": "Available tools",
+      "table": {
+        "tool": "Tool",
+        "purpose": "Purpose",
+        "parameters": "Parameters"
+      },
+      "tools": {
+        "list_platforms": {
+          "description": "List the available platform codes.",
+          "params": "No parameters"
+        },
+        "get_hot_news": {
+          "description": "Get the hot list for a specified platform.",
+          "params": "platform (required), date, limit"
+        },
+        "search_hot_news": {
+          "description": "Search hot lists by title keyword.",
+          "params": "keyword (required), platform, date, limit"
+        },
+        "get_cross_platform_topics": {
+          "description": "Get generated cross-platform trend analysis.",
+          "params": "date, limit"
+        },
+        "get_hot_summary": {
+          "description": "Get a saved AI hot summary.",
+          "params": "date; leave empty for the latest summary"
+        }
+      },
+      "footnote": "Dates use YYYY-MM-DD and default to UTC; limit ranges from 1 to 50. Historical hot lists reflect the last successful crawl of the day. If analysis or a summary has not been generated yet, the endpoint returns no results."
+    }
+  },
   "languageSwitcher": {
     "label": "Switch language"
   },
@@ -98,7 +305,8 @@
     "missionTitle": "Our mission",
     "mission": "In the age of information overload, people are often overwhelmed by fragmented content. We hope Hot News Digest helps users efficiently access trending content across platforms, saving time without missing what matters.",
     "platformsTitle": "Supported platforms",
-    "platforms": "We currently support trending content from 17 major platforms, including social media, news, tech communities and video platforms. Content is updated every 30 minutes to keep information timely.",
+    "platforms": "We support major platforms across social media, news, technology communities, finance and video. Content is updated regularly to keep information timely.",
+    "updateInterval": "Update cycle",
     "apiTitle": "API service",
     "api": "We provide a RESTful API so developers can fetch trending data from each platform. It is easy to use, supports CORS, and detailed usage instructions are available on the homepage.",
     "privacyTitle": "Privacy statement",
@@ -331,6 +539,7 @@
       "timeline": "Timeline"
     },
     "selectPlatform": "Select platforms:",
+    "empty": "No visualization data available",
     "heatmap": {
       "title": "Topic heat distribution",
       "showTopicWords": "Show {count} topic words",
