@@ -8,6 +8,7 @@ import { TrendingItem as TrendingItemType, PlatformType } from "../../../types";
 import TrendingItem from "../../../components/TrendingItem";
 import LoadingSpinner from "../../../components/LoadingSpinner";
 import LocalTime from "../../../components/LocalTime";
+import PlatformIcon from "../../../components/PlatformIcon";
 import { fetchMultiPlatformData } from "../../../utils/api";
 import { usePlatformI18n } from "@/lib/platform-i18n";
 
@@ -65,12 +66,15 @@ export default function PlatformClient({ platformCode, initialTrendingData = [] 
     <>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden mb-8 p-6">
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-12 h-12 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: platformInfo.color || '#0ea5e9' }}>
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-          </div>
-          <div>
+          <PlatformIcon
+            code={platformInfo.code}
+            icon={platformInfo.icon}
+            name={platformInfo.name}
+            color={platformInfo.color}
+            size={48}
+            className="rounded-xl"
+          />
+          <div className="min-w-0">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{platformInfo.name}</h1>
             <p className="text-gray-600 dark:text-gray-300">{platformInfo.description}</p>
           </div>

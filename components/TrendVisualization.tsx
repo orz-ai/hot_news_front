@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { PlatformType, TrendingItem, PlatformRanking } from '../types';
 import { fetchPlatformComparisonData } from '../utils/api';
 import LoadingSpinner from './LoadingSpinner';
+import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
 interface TrendVisualizationProps {
@@ -75,6 +76,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
           return {
             platform: ranking.platform as PlatformType,
             name: platformInfo?.name || ranking.platform,
+            icon: platformInfo?.icon,
             color: platformInfo?.color || '#3b76ea',
             itemCount: ranking.total_items,
             totalHeat: ranking.total_score,
@@ -96,6 +98,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
         return {
           platform: platform as PlatformType,
           name: platformInfo?.name || platform,
+          icon: platformInfo?.icon,
           color: platformInfo?.color || '#3b76ea',
           itemCount: items.length,
           totalHeat,
@@ -150,7 +153,22 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
                 <th className="px-4 py-2 text-left text-sm font-medium text-gray-500 dark:text-gray-400">{t('heatmap.topicWord')}</th>
                 {selectedPlatforms.map((platform) => {
                   const platformInfo = getPlatformInfoByCode(platform);
-                  return <th key={platform} className="px-4 py-2 text-center text-sm font-medium" style={{ color: platformInfo?.color }}>{platformInfo?.name || platform}</th>;
+                  return (
+                    <th key={platform} className="px-4 py-2 text-center text-sm font-medium" style={{ color: platformInfo?.color }}>
+                      <span className="inline-flex items-center gap-1.5">
+                        {platformInfo && (
+                          <PlatformIcon
+                            code={platformInfo.code}
+                            icon={platformInfo.icon}
+                            name={platformInfo.name}
+                            color={platformInfo.color}
+                            size={18}
+                          />
+                        )}
+                        {platformInfo?.name || platform}
+                      </span>
+                    </th>
+                  );
                 })}
               </tr>
             </thead>
@@ -203,7 +221,10 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
               {metrics.map((metric) => (
                 <div key={`heat-${metric.platform}`}>
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-sm font-medium" style={{ color: metric.color }}>{metric.name}</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: metric.color }}>
+                      <PlatformIcon code={metric.platform} icon={metric.icon} name={metric.name} color={metric.color} size={20} />
+                      {metric.name}
+                    </span>
                     <div className="flex items-center gap-2">
                       <span className={`text-xs px-2 py-0.5 rounded-full flex items-center ${metric.trend > 0 ? 'bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400' : metric.trend < 0 ? 'bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
                         {metric.trend > 0 ? '+' : ''}{metric.trend.toFixed(1)}%
@@ -225,7 +246,10 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
               {metrics.map((metric) => (
                 <div key={`avg-${metric.platform}`}>
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-sm font-medium" style={{ color: metric.color }}>{metric.name}</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: metric.color }}>
+                      <PlatformIcon code={metric.platform} icon={metric.icon} name={metric.name} color={metric.color} size={20} />
+                      {metric.name}
+                    </span>
                     <span className="text-sm text-gray-600 dark:text-gray-400">{formatNumber(metric.avgHeat)}</span>
                   </div>
                   <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -242,7 +266,10 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
               {metrics.map((metric) => (
                 <div key={`title-${metric.platform}`}>
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-sm font-medium" style={{ color: metric.color }}>{metric.name}</span>
+                    <span className="inline-flex items-center gap-2 text-sm font-medium" style={{ color: metric.color }}>
+                      <PlatformIcon code={metric.platform} icon={metric.icon} name={metric.name} color={metric.color} size={20} />
+                      {metric.name}
+                    </span>
                     <span className="text-sm text-gray-600 dark:text-gray-400">{t('comparison.charCount', { count: metric.avgTitleLength || 0 })}</span>
                   </div>
                   <div className="h-2 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
@@ -258,7 +285,9 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
             <div className="flex flex-wrap gap-2">
               {metrics.map((metric) => (
                 <div key={`topic-${metric.platform}`} className="flex flex-col items-center p-3 rounded-lg border border-gray-100 dark:border-gray-700">
-                  <div className="w-4 h-4 rounded-full mb-1.5" style={{ backgroundColor: metric.color }} />
+                  <div className="mb-1.5">
+                    <PlatformIcon code={metric.platform} icon={metric.icon} name={metric.name} color={metric.color} size={24} />
+                  </div>
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-200 mb-2">{metric.name}</span>
                   <div className="flex flex-wrap gap-1 justify-center">
                     {metric.categories.map((category) => (
@@ -287,6 +316,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
       return {
         platform,
         name: platformInfo?.name || platform,
+        icon: platformInfo?.icon,
         color: platformInfo?.color || '#3b76ea',
         distribution,
       };
@@ -318,7 +348,7 @@ export default function TrendVisualization({ trendingData }: TrendVisualizationP
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
             {timelineData.map((data) => (
               <div key={`legend-${data.platform}`} className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: data.color }} />
+                <PlatformIcon code={data.platform} icon={data.icon} name={data.name} color={data.color} size={18} />
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{data.name}</span>
               </div>
             ))}

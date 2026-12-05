@@ -7,6 +7,7 @@ import { PLATFORMS } from "../constants/platforms";
 import { PlatformType } from "../types";
 import { usePlatformI18n } from "@/lib/platform-i18n";
 import LanguageSwitcher from './LanguageSwitcher';
+import PlatformIcon from './PlatformIcon';
 
 interface SettingsModalProps {
     isOpen: boolean;
@@ -38,7 +39,7 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
     const [activeTab, setActiveTab] = useState<'platforms' | 'display' | 'language' | 'advanced'>('platforms');
     const [draggedItem, setDraggedItem] = useState<PlatformType | null>(null);
     const t = useTranslations('settings');
-    const { translatedPlatforms, getPlatformShortName } = usePlatformI18n();
+    const { translatedPlatforms } = usePlatformI18n();
 
     useEffect(() => {
         if (isOpen) {
@@ -245,9 +246,13 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
                                                                 : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 text-gray-700 dark:text-gray-300 cursor-pointer'
                                                                 } ${!isSelected && localSettings.featuredPlatforms.length >= 9 ? 'opacity-50 cursor-not-allowed' : ''}`}
                                                         >
-                                                            <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: platform.color }}>
-                                                                {getPlatformShortName(platform.code).substring(0, 1)}
-                                                            </div>
+                                                            <PlatformIcon
+                                                                code={platform.code}
+                                                                icon={platform.icon}
+                                                                name={platform.name}
+                                                                color={platform.color}
+                                                                size={24}
+                                                            />
                                                             <span className="text-sm font-medium">{platform.name}</span>
                                                         </div>
                                                     );

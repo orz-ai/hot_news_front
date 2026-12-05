@@ -7,6 +7,7 @@ import LocalTime from './LocalTime';
 import { fetchHotSummary } from '@/utils/api';
 import { HotSummaryResponse } from '@/types';
 import { usePlatformI18n } from '@/lib/platform-i18n';
+import PlatformIcon from './PlatformIcon';
 
 type ParsedBlock =
   | { type: 'heading1' | 'heading2' | 'paragraph'; text: string }
@@ -133,11 +134,6 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
   }, [initialData, loadSummary]);
 
   const parsedBlocks = useMemo(() => parseSummary(data?.summary || ''), [data?.summary]);
-  const platformNames = useMemo(() => {
-    if (!data?.platforms?.length) return [];
-    return data.platforms.map((code) => getPlatformInfoByCode(code)?.name || code);
-  }, [data?.platforms, getPlatformInfoByCode]);
-
   return (
     <section className="mb-16">
       <div className="overflow-hidden rounded-3xl border border-primary-100 bg-gradient-to-br from-primary-50 via-white to-purple-50 shadow-card dark:border-primary-900/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
@@ -195,7 +191,25 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
                 </div>
                 <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
                   <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.platforms')}</div>
-                  <div className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{platformNames.join(' · ') || t('notAvailable')}</div>
+                  <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1.5 text-sm font-semibold text-gray-900 dark:text-white">
+                    {data.platforms.length > 0 ? data.platforms.map((code) => {
+                      const platform = getPlatformInfoByCode(code);
+                      return (
+                        <span key={code} className="inline-flex items-center gap-1.5">
+                          {platform && (
+                            <PlatformIcon
+                              code={platform.code}
+                              icon={platform.icon}
+                              name={platform.name}
+                              color={platform.color}
+                              size={16}
+                            />
+                          )}
+                          {platform?.name || code}
+                        </span>
+                      );
+                    }) : t('notAvailable')}
+                  </div>
                 </div>
                 <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
                   <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.previousVersion')}</div>

@@ -9,6 +9,7 @@ import { historyNavLabel } from '@/lib/history-i18n';
 import { TrendingItem } from '../types';
 import { searchTrendingItems } from '../utils/api';
 import { usePlatformI18n } from '@/lib/platform-i18n';
+import PlatformIcon from './PlatformIcon';
 
 interface HeaderProps {
   onSettingsClick?: () => void;
@@ -26,7 +27,7 @@ export default function Header({ onSettingsClick }: HeaderProps) {
   const t = useTranslations('header');
   const common = useTranslations('common');
   const locale = useLocale();
-  const { getPlatformInfoByCode, getPlatformShortName } = usePlatformI18n();
+  const { getPlatformInfoByCode } = usePlatformI18n();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -226,16 +227,14 @@ export default function Header({ onSettingsClick }: HeaderProps) {
                         >
                           <div className="flex items-start gap-3">
                             {platformCode && platform && (
-                              <div
-                                className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center mt-0.5 relative"
-                                style={{
-                                  backgroundColor: `${platform.color}20`,
-                                  color: platform.color,
-                                  border: `1px solid ${platform.color}40`
-                                }}
-                              >
-                                <span className="text-xs font-bold">{getPlatformShortName(platform.code)}</span>
-                              </div>
+                              <PlatformIcon
+                                code={platform.code}
+                                icon={platform.icon}
+                                name={platform.name}
+                                color={platform.color}
+                                size={32}
+                                className="mt-0.5"
+                              />
                             )}
                             <div className="flex-grow">
                               <p className="text-sm font-medium group-hover:text-primary-600 dark:group-hover:text-primary-400 line-clamp-1 mb-1">{result.title}</p>

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { TopicHeatDistribution } from '../types';
 import { fetchDataVisualization } from '../utils/api';
 import LoadingSpinner from './LoadingSpinner';
+import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
 export default function TopicHeatVisualization() {
@@ -72,12 +73,21 @@ export default function TopicHeatVisualization() {
                 <button
                   key={platform}
                   onClick={() => setSelectedPlatform(platform)}
-                  className="px-3 py-1 text-xs rounded-full transition-all"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full transition-all"
                   style={{
                     backgroundColor: selectedPlatform === platform ? `${getPlatformColor(index)}20` : 'rgba(229, 231, 235, var(--tw-bg-opacity))',
                     color: selectedPlatform === platform ? getPlatformColor(index) : 'rgba(107, 114, 128, var(--tw-text-opacity))',
                   }}
                 >
+                  {platformInfo && (
+                    <PlatformIcon
+                      code={platformInfo.code}
+                      icon={platformInfo.icon}
+                      name={platformInfo.name}
+                      color={getPlatformColor(index)}
+                      size={16}
+                    />
+                  )}
                   {platformInfo?.name || platform}
                 </button>
               );
@@ -94,7 +104,18 @@ export default function TopicHeatVisualization() {
                     const platformInfo = getPlatformInfoByCode(platform);
                     return (
                       <th key={platform} className="px-4 py-3 text-center text-sm font-medium border-b border-gray-100 dark:border-gray-700" style={{ color: getPlatformColor(index) }}>
-                        {platformInfo?.name || platform}
+                        <span className="inline-flex items-center gap-1.5">
+                          {platformInfo && (
+                            <PlatformIcon
+                              code={platformInfo.code}
+                              icon={platformInfo.icon}
+                              name={platformInfo.name}
+                              color={getPlatformColor(index)}
+                              size={18}
+                            />
+                          )}
+                          {platformInfo?.name || platform}
+                        </span>
                       </th>
                     );
                   })}

@@ -18,6 +18,7 @@ import VersionUpdateModal from "../components/VersionUpdateModal";
 import { fetchAnalysisData, fetchCrossPlatformData, fetchMultiPlatformData, fetchPlatformComparisonData } from "../utils/api";
 import { CommonTopic, HotKeyword, HotSummaryResponse, PlatformRanking, PlatformType, RelatedTopicGroup, TimeDistribution, TopicDistribution, TrendingItem as TrendingItemType } from "../types";
 import HeroSwiper from "@/components/HeroSwiper";
+import PlatformIcon from "@/components/PlatformIcon";
 import { usePlatformI18n } from "@/lib/platform-i18n";
 
 const containerVariants = {
@@ -462,6 +463,16 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
                       {platform.rank}
                     </div>
 
+                    {platformInfo && (
+                      <PlatformIcon
+                        code={platformInfo.code}
+                        icon={platformInfo.icon}
+                        name={platformInfo.name}
+                        color={platformInfo.color}
+                        size={24}
+                      />
+                    )}
+
                     <h4 className="text-base font-medium text-gray-800 dark:text-gray-200 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                       {platformInfo?.name || platform.platform}
                     </h4>
@@ -544,7 +555,15 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
 
                   return (
                     <div key={platform.platform} className="flex items-center gap-2 text-sm py-2 px-3 rounded-lg transition-colors hover:bg-gray-50 dark:hover:bg-gray-750">
-                      <span className="w-2 h-2 rounded-full" style={{ backgroundColor: platformInfo?.color || '#3b76ea' }} />
+                      {platformInfo && (
+                        <PlatformIcon
+                          code={platformInfo.code}
+                          icon={platformInfo.icon}
+                          name={platformInfo.name}
+                          color={platformInfo.color}
+                          size={18}
+                        />
+                      )}
                       <span className="text-gray-700 dark:text-gray-300">{platformInfo?.name || platform.platform}</span>
                       <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">{platformInfo?.updateFrequency || common('unknown')}</span>
                     </div>
@@ -599,12 +618,21 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
                   return (
                     <span
                       key={platformCode}
-                      className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium"
                       style={{
                         backgroundColor: `${platform?.color || '#3b76ea'}15`,
                         color: platform?.color || '#3b76ea',
                       }}
                     >
+                      {platform && (
+                        <PlatformIcon
+                          code={platform.code}
+                          icon={platform.icon}
+                          name={platform.name}
+                          color={platform.color}
+                          size={16}
+                        />
+                      )}
                       {platform?.name || platformCode}
                     </span>
                   );
@@ -623,9 +651,19 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
                       className="block p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors border border-gray-100 dark:border-gray-700"
                     >
                       <div className="flex gap-3">
-                        <div className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center" style={{ backgroundColor: platform?.color || '#3b76ea' }}>
-                          <span className="text-white text-xs font-bold">{platform?.name?.substring(0, 1) || item.platform.substring(0, 1)}</span>
-                        </div>
+                        {platform ? (
+                          <PlatformIcon
+                            code={platform.code}
+                            icon={platform.icon}
+                            name={platform.name}
+                            color={platform.color}
+                            size={24}
+                          />
+                        ) : (
+                          <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-primary-500 text-xs font-bold text-white">
+                            {item.platform.substring(0, 1)}
+                          </div>
+                        )}
                         <div className="flex-grow">
                           <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.title}</p>
 

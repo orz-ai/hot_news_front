@@ -8,6 +8,7 @@ import { PlatformInfo, TrendingItem as TrendingItemType } from '../types';
 import { fetchMultiPlatformData } from '../utils/api';
 import LoadingSpinner from './LoadingSpinner';
 import LocalTime from './LocalTime';
+import PlatformIcon from './PlatformIcon';
 import RankBadge from './RankBadge';
 
 interface PlatformCardProps {
@@ -59,7 +60,16 @@ export default function PlatformCard({ platform, index, trendingItems: propTrend
       <div className="h-full flex flex-col">
         <div className="px-6 pt-6 pb-0 flex-1 min-h-0 flex flex-col">
           <div className="flex items-center justify-between mb-3 gap-3">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white">{platform.name}</h3>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <PlatformIcon
+                code={platform.code}
+                icon={platform.icon}
+                name={platform.name}
+                color={platform.color}
+                size={30}
+              />
+              <h3 className="truncate text-lg font-bold text-gray-900 dark:text-white">{platform.name}</h3>
+            </div>
             <span className="text-xs px-2.5 py-1 rounded-full flex items-center whitespace-nowrap" style={{ backgroundColor: `${platform.color}15` || '#f1f5f9', color: platform.color || '#64748b' }}>
               {trendingItems.length > 0 && trendingItems[0].publish_time ? <LocalTime value={trendingItems[0].publish_time} timeOnly /> : platform.updateFrequency}
             </span>

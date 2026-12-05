@@ -7,6 +7,7 @@ import { PlatformType, TrendingItem, TrendForecastResponse } from '../types';
 import { PLATFORMS } from '../constants/platforms';
 import { fetchTrendForecast } from '../utils/api';
 import LoadingSpinner from './LoadingSpinner';
+import PlatformIcon from './PlatformIcon';
 import { usePlatformI18n } from '@/lib/platform-i18n';
 
 interface TrendPredictionProps {
@@ -178,7 +179,16 @@ export default function TrendPrediction({ trendingData }: TrendPredictionProps) 
                     {prediction.platformSource.map((platformCode) => {
                       const platform = getPlatformInfoByCode(platformCode);
                       return (
-                        <span key={platformCode} className="text-xs px-2.5 py-1 rounded-full" style={{ backgroundColor: `${platform?.color || '#3B82F6'}15`, color: platform?.color || '#3B82F6' }}>
+                        <span key={platformCode} className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full" style={{ backgroundColor: `${platform?.color || '#3B82F6'}15`, color: platform?.color || '#3B82F6' }}>
+                          {platform && (
+                            <PlatformIcon
+                              code={platform.code}
+                              icon={platform.icon}
+                              name={platform.name}
+                              color={platform.color}
+                              size={16}
+                            />
+                          )}
                           {platform?.name || platformCode}
                         </span>
                       );

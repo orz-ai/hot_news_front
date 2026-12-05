@@ -10,6 +10,7 @@ import { fetchMultiPlatformData } from "../utils/api";
 import { PlatformType, TrendingItem } from "../types";
 import { usePlatformI18n } from "@/lib/platform-i18n";
 import { formatLocalTime } from './LocalTime';
+import PlatformIcon from './PlatformIcon';
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -18,6 +19,7 @@ interface FeaturedNews {
   id: string;
   title: string;
   platform: string;
+  platformCode?: PlatformType;
   categoryId: keyof typeof CATEGORY_COLOR_MAP;
   categoryLabel: string;
   excerpt: string;
@@ -55,7 +57,7 @@ const CATEGORY_COLOR_MAP = {
 
 export default function HeroSwiper() {
   const t = useTranslations('heroSwiper');
-  const { getPlatformShortName } = usePlatformI18n();
+  const { getPlatformShortName, getPlatformInfoByCode } = usePlatformI18n();
   const [featuredNews, setFeaturedNews] = useState<FeaturedNews[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -140,6 +142,7 @@ export default function HeroSwiper() {
                 id: `${platform}-${Date.now()}-${index}`,
                 title: item.title.trim(),
                 platform: getPlatformShortName(platform as PlatformType),
+                platformCode: platform as PlatformType,
                 categoryId,
                 categoryLabel: categoryLabels[categoryId],
                 excerpt: generateExcerpt(item, getPlatformShortName(platform as PlatformType)),
@@ -192,13 +195,25 @@ export default function HeroSwiper() {
           loop
           className="hero-swiper h-80 sm:h-96 rounded-3xl overflow-hidden border border-primary-100 shadow-card dark:border-primary-900/40"
         >
-          {featuredNews.map((news) => (
+          {featuredNews.map((news) => {
+            const platformInfo = news.platformCode ? getPlatformInfoByCode(news.platformCode) : undefined;
+
+            return (
             <SwiperSlide key={news.id}>
               <div className="relative h-full bg-gradient-to-br from-primary-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
                 <div className="relative flex h-full items-center justify-center px-6 pb-12 pt-5 sm:px-8 md:px-16">
                   <div className="max-w-4xl mx-auto text-center">
                     <div className="flex items-center justify-center gap-2 mb-3 flex-wrap">
-                      <span className="px-3 py-1 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm rounded-full text-sm font-medium text-gray-700 dark:text-gray-300">
+                      <span className="flex items-center gap-1.5 px-2.5 py-1 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm rounded-full text-sm font-medium text-gray-700 dark:text-gray-300">
+                        {platformInfo && (
+                          <PlatformIcon
+                            code={platformInfo.code}
+                            icon={platformInfo.icon}
+                            name={platformInfo.name}
+                            color={platformInfo.color}
+                            size={18}
+                          />
+                        )}
                         {news.platform}
                       </span>
                       <span className={`px-3 py-1 ${getCategoryColor(news.categoryId)} text-white rounded-full text-sm font-medium`}>
@@ -225,7 +240,8 @@ export default function HeroSwiper() {
                 </div>
               </div>
             </SwiperSlide>
-          ))}
+            );
+          })}
         </Swiper>
 
         <style jsx global>{`

@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { Listbox } from '@headlessui/react';
 import LocalTime from '@/components/LocalTime';
 import PlatformCardSkeleton from '@/components/PlatformCardSkeleton';
+import PlatformIcon from '@/components/PlatformIcon';
 import DatePicker from '@/components/DatePicker';
 import { HotItem } from '@/components/PlatformCard';
 import { historyMessages } from '@/lib/history-i18n';
@@ -121,13 +122,35 @@ export default function HistoryClient() {
           <div className="relative min-w-0">
             <Listbox.Label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">{t.platform}</Listbox.Label>
             <Listbox.Button className={`${inputClass} flex items-center justify-between gap-3 text-left disabled:opacity-40`}>
-              <span className="truncate">{selectedPlatform?.name || t.allPlatforms}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                {selectedPlatform && (
+                  <PlatformIcon
+                    code={selectedPlatform.code}
+                    icon={selectedPlatform.icon}
+                    name={selectedPlatform.name}
+                    color={selectedPlatform.color}
+                    size={20}
+                  />
+                )}
+                <span className="truncate">{selectedPlatform?.name || t.allPlatforms}</span>
+              </span>
               <svg className="h-4 w-4 shrink-0 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m6 9 6 6 6-6" /></svg>
             </Listbox.Button>
             <Listbox.Options className="absolute left-0 right-0 z-50 mt-2 max-h-[300px] overflow-y-auto rounded-xl border border-gray-200 bg-white py-2 shadow-lg outline-none dark:border-gray-700 dark:bg-gray-800">
-              {[{ code: '', name: t.allPlatforms }, ...translatedPlatforms].map((platform) => (
+              {[{ code: '', name: t.allPlatforms, icon: undefined, color: undefined }, ...translatedPlatforms].map((platform) => (
                 <Listbox.Option key={platform.code} value={platform.code} className={({ active, selected }) => `cursor-pointer px-4 py-2.5 text-sm ${active ? 'bg-gray-50 dark:bg-gray-700' : ''} ${selected ? 'font-medium text-primary-600 dark:text-primary-400' : 'text-gray-900 dark:text-gray-100'}`}>
-                  {platform.name}
+                  <span className="flex items-center gap-2.5">
+                    {platform.code && (
+                      <PlatformIcon
+                        code={platform.code as PlatformType}
+                        icon={platform.icon}
+                        name={platform.name}
+                        color={platform.color}
+                        size={20}
+                      />
+                    )}
+                    <span>{platform.name}</span>
+                  </span>
                 </Listbox.Option>
               ))}
             </Listbox.Options>
@@ -151,7 +174,16 @@ export default function HistoryClient() {
             {groups.map(({ platform, rows, updatedAt }) => (
               <section key={platform.code} className="flex h-[440px] min-w-0 flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card dark:border-gray-700 dark:bg-gray-800" aria-label={platform.name}>
                 <div className="flex items-center justify-between gap-3 px-6 pb-3 pt-6">
-                  <h2 className="min-w-0 truncate text-lg font-bold text-gray-900 dark:text-white">{platform.name}</h2>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <PlatformIcon
+                      code={platform.code}
+                      icon={platform.icon}
+                      name={platform.name}
+                      color={platform.color}
+                      size={28}
+                    />
+                    <h2 className="min-w-0 truncate text-lg font-bold text-gray-900 dark:text-white">{platform.name}</h2>
+                  </div>
                   <span className="shrink-0 rounded-full px-2.5 py-1 text-xs font-medium" style={{ backgroundColor: `${platform.color || '#64748b'}15`, color: platform.color || '#64748b' }}>{rows.length} {t.results}</span>
                 </div>
                 <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-6 pb-4 custom-scrollbar">

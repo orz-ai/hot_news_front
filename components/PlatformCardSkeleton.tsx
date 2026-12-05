@@ -3,7 +3,10 @@ export default function PlatformCardSkeleton() {
     <div aria-hidden="true" className="flex h-[440px] flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card dark:border-gray-700 dark:bg-gray-800">
       <div className="flex flex-1 flex-col px-6 pt-6 motion-safe:animate-pulse">
         <div className="mb-5 flex items-center justify-between gap-3">
-          <div className="h-7 w-28 rounded-md bg-gray-200 dark:bg-gray-700" />
+          <div className="flex items-center gap-2.5">
+            <div className="h-[30px] w-[30px] rounded-lg bg-gray-200 dark:bg-gray-700" />
+            <div className="h-7 w-24 rounded-md bg-gray-200 dark:bg-gray-700" />
+          </div>
           <div className="h-6 w-20 rounded-full bg-gray-100 dark:bg-gray-700" />
         </div>
         <div className="space-y-2">
