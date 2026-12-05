@@ -102,7 +102,6 @@ export default function HistoryClient() {
   };
 
   const hasData = translatedPlatforms.some((platform) => (!filters?.platform || filters.platform === platform.code) && Array.isArray(data[platform.code]) && (data[platform.code]?.length || 0) > 0);
-  const totalRows = groups.reduce((total, group) => total + group.rows.length, 0);
   const inputClass = 'block w-full min-w-0 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-gray-900 outline-none focus:border-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white';
   const dateButtonClass = 'flex shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-4 text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600';
   const selectedPlatform = translatedPlatforms.find((platform) => platform.code === filters?.platform);
@@ -169,7 +168,6 @@ export default function HistoryClient() {
         <div className="rounded-2xl border border-dashed border-gray-200 p-12 text-center text-sm text-gray-500 dark:border-gray-700">{hasData ? t.noMatches : t.noData}</div>
       ) : (
         <>
-          <p className="mb-4 text-sm text-gray-500">{totalRows} {t.results}</p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map(({ platform, rows, updatedAt }) => (
               <section key={platform.code} className="flex h-[440px] min-w-0 flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card dark:border-gray-700 dark:bg-gray-800" aria-label={platform.name}>

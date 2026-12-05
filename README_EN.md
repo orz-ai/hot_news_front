@@ -6,13 +6,13 @@ Live Demo: [Hot News](https://news.orz.ai/)
 
 # Hot News - Trending Content Aggregation Platform
 
-Hot News is a modern trending content aggregation platform built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. It aggregates popular content from 17 mainstream platforms, including social media, news, tech communities, video platforms, and more, allowing users to quickly stay updated with trending topics across the web.
+Hot News is a modern trending content aggregation platform built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. It aggregates popular content from 50 mainstream platforms, including social media, news, tech communities, video platforms, and more, allowing users to quickly stay updated with trending topics across the web.
 
 ![Hot News](https://news.orz.ai/wp-content/uploads/2025/09/1759164896-Snipaste_2025-09-30_00-54-07.png)
 
 ## Key Features
 
-- **Multi-platform Support**: Supports 17 mainstream platforms including Baidu, Weibo, Zhihu, Bilibili, and more
+- **Multi-platform Support**: Supports 50 mainstream platforms including Baidu, Weibo, Zhihu, Bilibili, and more
 - **Real-time Updates**: Automatically updates trending data from all platforms every 30 minutes
 - **Responsive Design**: Perfect adaptation for both desktop and mobile devices
 - **Rich Animations**: Smooth page transitions and animation effects powered by Framer Motion
@@ -24,12 +24,55 @@ Hot News is a modern trending content aggregation platform built with Next.js, T
 | Platform Code | Platform Name      | Content Type                                |
 | ------------- | ------------------ | ------------------------------------------- |
 | baidu         | Baidu Hot Search   | Social trends, entertainment, events        |
+| shaoshupai    | Sspai              | Tech, digital, lifestyle                    |
 | weibo         | Weibo Hot Search   | Social media trends, entertainment, events  |
 | zhihu         | Zhihu Hot List     | Q&A, in-depth content, social trends        |
+| 36kr          | 36Kr               | Tech startups, business news                |
+| 52pojie       | 52Pojie Forum      | Technology, software, security              |
 | bilibili      | Bilibili           | Videos, anime, gaming, lifestyle            |
+| douban        | Douban             | Books, movies, music, culture               |
+| hupu          | Hupu               | Sports, gaming, digital                     |
+| tieba         | Baidu Tieba        | Interest communities, topic discussions     |
+| juejin        | Juejin             | Programming, technical articles             |
 | douyin        | Douyin             | Short video trends, entertainment           |
+| v2ex          | V2EX               | Technology, programming, creativity         |
+| jinritoutiao  | Toutiao            | News, trending events                       |
+| tenxunwang    | Tencent News       | General news, entertainment, technology     |
+| stackoverflow | Stack Overflow     | Programming Q&A, technical discussions      |
 | github        | GitHub Trending    | Open source projects, programming languages |
-| ...           | And more platforms | ...                                         |
+| hackernews    | Hacker News        | Tech news, startups, programming            |
+| sina_finance  | Sina Finance       | Financial news, stock market information    |
+| eastmoney     | East Money         | Financial information, investment services  |
+| xueqiu        | Xueqiu             | Stock investment, financial community       |
+| cls           | Cailianpress       | Financial news, market updates              |
+| devto         | DEV Community      | Technical articles, programming             |
+| lobsters      | Lobsters           | Technology news, developer discussions      |
+| mastodon      | Mastodon Trends    | Social trends, fediverse discussions        |
+| jinse         | Jinse Finance      | Financial news, market updates              |
+| ithome        | IT之家              | Technology and digital news                 |
+| thepaper      | The Paper          | News and social trends                      |
+| jin10         | Jin10              | Financial flash news, market updates        |
+| wallstreetcn  | WallstreetCN       | Financial news, market analysis             |
+| solidot       | Solidot            | Technology news, open-source community      |
+| linuxdo       | LinuxDo            | Technology discussions, programming         |
+| hellogithub   | HelloGitHub        | Open-source projects, programming           |
+| nowcoder      | NowCoder           | Programming Q&A, technology discussions     |
+| sina          | Sina Hot List      | News, social trends, events                 |
+| netease       | NetEase News       | News, trending events, entertainment        |
+| kuaishou      | Kuaishou           | Short-video trends, entertainment           |
+| guokr         | Guokr              | Science, technology, in-depth content       |
+| ifeng         | ifeng News         | News and trending events                    |
+| cctv          | CCTV News          | News and trending events                    |
+| sohu          | Sohu News          | News, entertainment, sports                 |
+| people        | People's Daily     | News and trending events                    |
+| xinhua        | Xinhua News        | News and trending events                    |
+| 21jingji      | 21st Century       | Business news and market updates            |
+| chinanews     | China News         | News and trending events                    |
+| yicai         | Yicai              | Business and financial news                 |
+| huxiu         | Huxiu              | Business, technology and culture            |
+| ifanr         | ifanr              | Technology, digital products and lifestyle  |
+| jiemian       | Jiemian News       | Business and general news                   |
+| bbc_zh        | BBC Chinese        | International news and trending events      |
 
 ## Tech Stack
 
