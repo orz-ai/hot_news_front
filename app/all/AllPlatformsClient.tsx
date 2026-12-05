@@ -95,11 +95,6 @@ export default function AllPlatformsClient({ initialTrendingData = {} }: AllPlat
         </div>
       </div>
 
-      <div className="mb-4 text-sm text-gray-600 dark:text-gray-400 flex justify-between">
-        <span>{t('platformCount', {count: filteredPlatforms.length})}</span>
-        <span>{selectedCategory ? t('currentCategory', {category: selectedCategory}) : t('allCategories')}</span>
-      </div>
-
       {filteredPlatforms.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy={loading}>
           {filteredPlatforms.map((platform, index) => (
