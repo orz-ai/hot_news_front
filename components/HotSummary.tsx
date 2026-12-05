@@ -6,8 +6,6 @@ import LoadingSpinner from './LoadingSpinner';
 import LocalTime from './LocalTime';
 import { fetchHotSummary } from '@/utils/api';
 import { HotSummaryResponse } from '@/types';
-import { usePlatformI18n } from '@/lib/platform-i18n';
-import PlatformIcon from './PlatformIcon';
 
 type ParsedBlock =
   | { type: 'heading1' | 'heading2' | 'paragraph'; text: string }
@@ -107,7 +105,6 @@ interface HotSummaryProps {
 export default function HotSummary({ initialData = null }: HotSummaryProps) {
   const t = useTranslations('home.hotSummary');
   const locale = useLocale();
-  const { getPlatformInfoByCode } = usePlatformI18n();
   const [data, setData] = useState<HotSummaryResponse | null>(initialData);
   const [isLoading, setIsLoading] = useState(!initialData);
   const [hasError, setHasError] = useState(false);
@@ -141,19 +138,12 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">{t('title')}</h2>
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 md:text-base">{t('subtitle')}</p>
             </div>
 
             {!isLoading && data && (
               <div className="flex flex-wrap gap-2 md:max-w-md md:justify-end">
                 <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
-                  {t('meta.date', { value: data.date })}
-                </span>
-                <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
-                  {t('meta.newsCount', { value: data.news_count })}
-                </span>
-                <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">
-                  {t('meta.platformCount', { value: data.platforms.length })}
+                  {t('cards.generatedAt')} <LocalTime value={data.generated_at} locale={locale} />
                 </span>
               </div>
             )}
@@ -184,43 +174,6 @@ export default function HotSummary({ initialData = null }: HotSummaryProps) {
             </div>
           ) : (
             <>
-              <div className="mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
-                  <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.generatedAt')}</div>
-                  <div className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{data.generated_at && <LocalTime value={data.generated_at} locale={locale} />}</div>
-                </div>
-                <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
-                  <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.platforms')}</div>
-                  <div className="mt-2 flex flex-wrap gap-x-2.5 gap-y-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-                    {data.platforms.length > 0 ? data.platforms.map((code) => {
-                      const platform = getPlatformInfoByCode(code);
-                      return (
-                        <span key={code} className="inline-flex items-center gap-1.5">
-                          {platform && (
-                            <PlatformIcon
-                              code={platform.code}
-                              icon={platform.icon}
-                              name={platform.name}
-                              color={platform.color}
-                              size={16}
-                            />
-                          )}
-                          {platform?.name || code}
-                        </span>
-                      );
-                    }) : t('notAvailable')}
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
-                  <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.previousVersion')}</div>
-                  <div className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{data.previous_summary_date || t('noPrevious')}</div>
-                </div>
-                <div className="rounded-2xl bg-white/80 p-4 shadow-sm dark:bg-gray-800/70">
-                  <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('cards.promptVersion')}</div>
-                  <div className="mt-2 text-sm font-semibold text-gray-900 dark:text-white">{data.prompt_version || t('notAvailable')}</div>
-                </div>
-              </div>
-
               <div className="relative overflow-hidden rounded-2xl bg-white/90 p-6 shadow-sm dark:bg-gray-800/70">
                 <div className={!isExpanded ? 'max-h-[420px] overflow-hidden' : ''}>
                   <div className="space-y-5 text-gray-700 dark:text-gray-200">

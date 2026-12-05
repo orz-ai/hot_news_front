@@ -579,10 +579,6 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
 
   const renderCrossPlatformTopics = () => (
     <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-card overflow-hidden border border-gray-100 dark:border-gray-700">
-      <div className="px-6 py-5 border-b border-gray-100 dark:border-gray-700">
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white">{t('crossPlatform.cardTitle')}</h3>
-      </div>
-
       <div className="divide-y divide-gray-100 dark:divide-gray-700">
         {crossPlatformData.isLoading ? (
           <div className="p-12 flex justify-center">

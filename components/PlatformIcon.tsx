@@ -23,6 +23,7 @@ export default function PlatformIcon({
 }: PlatformIconProps) {
   const [failed, setFailed] = useState(false);
   const initial = name.trim().charAt(0).toUpperCase() || '?';
+  const imageInset = code === '36kr' ? Math.max(2, Math.round(size * 0.12)) : 0;
 
   useEffect(() => {
     setFailed(false);
@@ -30,13 +31,13 @@ export default function PlatformIcon({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border ${className}`}
       style={{
         width: size,
         height: size,
         minWidth: size,
-        borderColor: `${color}35`,
-        backgroundColor: `${color}14`,
+        borderColor: `${color}20`,
+        backgroundColor: icon && !failed ? 'transparent' : `${color}14`,
         color,
       }}
       title={name}
@@ -49,7 +50,7 @@ export default function PlatformIcon({
           width={size}
           height={size}
           className="h-full w-full object-contain"
-          style={{ padding: Math.max(2, Math.round(size * 0.14)) }}
+          style={imageInset ? { padding: imageInset } : undefined}
           onError={() => setFailed(true)}
           unoptimized
         />
