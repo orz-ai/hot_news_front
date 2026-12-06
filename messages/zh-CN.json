@@ -419,6 +419,7 @@
     "anquanke": { "name": "安全客", "shortName": "安全客", "description": "安全资讯、技术研究与行业动态" },
     "freebuf": { "name": "FreeBuf", "shortName": "FreeBuf", "description": "网络安全资讯、技术研究与安全社区动态" },
     "secpulse": { "name": "安全脉搏", "shortName": "安全脉搏", "description": "安全研究、威胁情报与安全社区精选内容" },
+    "bing": { "name": "必应热点", "shortName": "必应", "description": "必应首页上的热门资讯与趋势" },
     "categories": {
       "socialHotspot": "社会热点",
       "entertainment": "娱乐",

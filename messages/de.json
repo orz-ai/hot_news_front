@@ -507,6 +507,7 @@
     "anquanke": { "name": "Anquanke", "shortName": "Anquanke", "description": "Sicherheitsnachrichten, technische Forschung und Branchenupdates" },
     "freebuf": { "name": "FreeBuf", "shortName": "FreeBuf", "description": "Cybersicherheitsnachrichten, Forschung und Community-Updates" },
     "secpulse": { "name": "Security Pulse", "shortName": "SecPulse", "description": "Sicherheitsforschung, Threat Intelligence und Community-Einblicke" },
+    "bing": { "name": "Bing Trends", "shortName": "Bing", "description": "Beliebte Geschichten und Trends von der Bing-Startseite" },
     "categories": {
       "socialHotspot": "Social热点",
       "entertainment": "Entertainment",

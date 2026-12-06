@@ -6,13 +6,13 @@ Live Demo: [Hot News](https://news.orz.ai/)
 
 # Hot News - Trending Content Aggregation Platform
 
-Hot News is a modern trending content aggregation platform built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. It aggregates popular content from 67 mainstream platforms, including social media, news, tech communities, video platforms, and more, allowing users to quickly stay updated with trending topics across the web.
+Hot News is a modern trending content aggregation platform built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. It aggregates popular content from 68 mainstream platforms, including social media, news, tech communities, video platforms, and more, allowing users to quickly stay updated with trending topics across the web.
 
 ![Hot News](https://news.orz.ai/wp-content/uploads/2025/09/1759164896-Snipaste_2025-09-30_00-54-07.png)
 
 ## Key Features
 
-- **Multi-platform Support**: Supports 67 mainstream platforms including Baidu, Weibo, Zhihu, Bilibili, and more
+- **Multi-platform Support**: Supports 68 mainstream platforms including Baidu, Weibo, Zhihu, Bilibili, and more
 - **Real-time Updates**: Automatically updates trending data from all platforms every 30 minutes
 - **Responsive Design**: Perfect adaptation for both desktop and mobile devices
 - **Rich Animations**: Smooth page transitions and animation effects powered by Framer Motion
@@ -90,6 +90,7 @@ Hot News is a modern trending content aggregation platform built with Next.js, T
 | anquanke      | Anquanke           | Security news, research and industry updates |
 | freebuf       | FreeBuf            | Cybersecurity news, research and community updates |
 | secpulse      | Security Pulse     | Security research, threat intelligence and community insights |
+| bing          | Bing Trending      | Stories, trends and general news from the Bing homepage |
 
 ## Tech Stack
 

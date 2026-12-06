@@ -529,5 +529,12 @@ export const PLATFORMS: PlatformDefinition[] = [
     updateFrequencyKey: 'every30Minutes',
     color: '#d9363e',
     icon: '/platform-icons/secpulse.png'
+  },
+  {
+    code: 'bing',
+    contentTypeKeys: ['news', 'hotEvent', 'technology'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#0078d4',
+    icon: '/platform-icons/bing.png'
   }
 ];

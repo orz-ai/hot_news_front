@@ -507,6 +507,7 @@
     "anquanke": { "name": "安全客", "shortName": "Anquanke", "description": "セキュリティニュース、技術研究、業界動向" },
     "freebuf": { "name": "FreeBuf", "shortName": "FreeBuf", "description": "サイバーセキュリティニュース、技術研究、コミュニティ情報" },
     "secpulse": { "name": "安全脉搏", "shortName": "SecPulse", "description": "セキュリティ研究、脅威インテリジェンス、コミュニティ情報" },
+    "bing": { "name": "Bing トレンド", "shortName": "Bing", "description": "Bing ホームページの人気記事とトレンド" },
     "categories": {
       "socialHotspot": "Social热点",
       "entertainment": "Entertainment",

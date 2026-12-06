@@ -155,7 +155,8 @@ export type PlatformType =
   | 'xianzhi'
   | 'anquanke'
   | 'freebuf'
-  | 'secpulse';
+  | 'secpulse'
+  | 'bing';
 
 export interface PlatformInfo {
   code: PlatformType;
