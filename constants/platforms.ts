@@ -23,6 +23,7 @@ export type PlatformCategoryKey =
   | 'culture'
   | 'discussion'
   | 'sports'
+  | 'automotive'
   | 'interestCommunity'
   | 'topicDiscussion'
   | 'programming'
@@ -409,5 +410,124 @@ export const PLATFORMS: PlatformDefinition[] = [
     updateFrequencyKey: 'every30Minutes',
     color: '#bb1919',
     icon: '/platform-icons/bbc_zh.png'
+  },
+  {
+    code: 'smzdm',
+    contentTypeKeys: ['lifestyle', 'digital', 'businessNews'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#e62828',
+    icon: '/platform-icons/smzdm.png'
+  },
+  {
+    code: 'qqmusic',
+    contentTypeKeys: ['booksMoviesMusic', 'entertainment'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#31c27c',
+    icon: '/platform-icons/qqmusic.png'
+  },
+  {
+    code: 'steam',
+    contentTypeKeys: ['gaming'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#1b2838',
+    icon: '/platform-icons/steam.svg'
+  },
+  {
+    code: 'taptap',
+    contentTypeKeys: ['gaming'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#24c8db',
+    icon: '/platform-icons/taptap.png'
+  },
+  {
+    code: 'iqiyi',
+    contentTypeKeys: ['video', 'entertainment'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#00be06',
+    icon: '/platform-icons/iqiyi.png'
+  },
+  {
+    code: 'producthunt',
+    contentTypeKeys: ['startup', 'technology'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#da552f',
+    icon: '/platform-icons/producthunt.png'
+  },
+  {
+    code: 'huggingface',
+    contentTypeKeys: ['technology', 'openSourceProject', 'techNews'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#e5a900',
+    icon: '/platform-icons/huggingface.svg'
+  },
+  {
+    code: 'woshipm',
+    contentTypeKeys: ['businessNews', 'deepContent', 'technology'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#2b6cb0',
+    icon: '/platform-icons/woshipm.png'
+  },
+  {
+    code: 'autohome',
+    contentTypeKeys: ['automotive', 'interestCommunity'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#d71920',
+    icon: '/platform-icons/autohome.png'
+  },
+  {
+    code: 'dongchedi',
+    contentTypeKeys: ['automotive', 'news'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#ff5c00',
+    icon: '/platform-icons/dongchedi.png'
+  },
+  {
+    code: 'aihot',
+    contentTypeKeys: ['technology', 'techNews'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#d97757',
+    icon: '/platform-icons/aihot.png'
+  },
+  {
+    code: 'csdn',
+    contentTypeKeys: ['technology', 'techArticle', 'programming'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#fc5531',
+    icon: '/platform-icons/csdn.png'
+  },
+  {
+    code: 'oschina',
+    contentTypeKeys: ['technology', 'openSourceProject', 'techNews'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#3caf55',
+    icon: '/platform-icons/oschina.png'
+  },
+  {
+    code: 'xianzhi',
+    contentTypeKeys: ['security', 'techArticle', 'techDiscussion'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#1677ff',
+    icon: '/platform-icons/xianzhi.svg'
+  },
+  {
+    code: 'anquanke',
+    contentTypeKeys: ['security', 'techNews', 'news'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#ff6a00',
+    icon: '/platform-icons/anquanke.ico'
+  },
+  {
+    code: 'freebuf',
+    contentTypeKeys: ['security', 'techNews', 'news'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#16a47c',
+    icon: '/platform-icons/freebuf.ico'
+  },
+  {
+    code: 'secpulse',
+    contentTypeKeys: ['security', 'technology', 'techArticle'],
+    updateFrequencyKey: 'every30Minutes',
+    color: '#d9363e',
+    icon: '/platform-icons/secpulse.png'
   }
 ];

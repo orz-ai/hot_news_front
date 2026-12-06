@@ -138,7 +138,24 @@ export type PlatformType =
   | 'huxiu'
   | 'ifanr'
   | 'jiemian'
-  | 'bbc_zh';
+  | 'bbc_zh'
+  | 'smzdm'
+  | 'qqmusic'
+  | 'steam'
+  | 'taptap'
+  | 'iqiyi'
+  | 'producthunt'
+  | 'huggingface'
+  | 'woshipm'
+  | 'autohome'
+  | 'dongchedi'
+  | 'aihot'
+  | 'csdn'
+  | 'oschina'
+  | 'xianzhi'
+  | 'anquanke'
+  | 'freebuf'
+  | 'secpulse';
 
 export interface PlatformInfo {
   code: PlatformType;
