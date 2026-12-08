@@ -47,18 +47,18 @@ export default function VersionUpdateModal({ isOpen, onClose, version }: Version
   const features = [
     {
       type: 'new' as const,
-      title: t('features.finance.title'),
-      description: t('features.finance.description'),
+      title: t('features.homeStyle.title'),
+      description: t('features.homeStyle.description'),
     },
     {
       type: 'fix' as const,
-      title: t('features.selection.title'),
-      description: t('features.selection.description'),
+      title: t('features.settings.title'),
+      description: t('features.settings.description'),
     },
     {
       type: 'improvement' as const,
-      title: t('features.experience.title'),
-      description: t('features.experience.description'),
+      title: t('features.refresh.title'),
+      description: t('features.refresh.description'),
     },
   ];
 

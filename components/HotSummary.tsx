@@ -11,7 +11,7 @@ type ParsedBlock =
   | { type: 'heading1' | 'heading2' | 'paragraph'; text: string }
   | { type: 'orderedList' | 'unorderedList'; items: string[] };
 
-function renderInlineMarkdown(text: string) {
+export function renderInlineMarkdown(text: string) {
   return text.split(/(\*\*.*?\*\*)/g).filter(Boolean).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return <strong key={`${part}-${index}`}>{part.slice(2, -2)}</strong>;
@@ -21,7 +21,7 @@ function renderInlineMarkdown(text: string) {
   });
 }
 
-function parseSummary(summary: string): ParsedBlock[] {
+export function parseSummary(summary: string): ParsedBlock[] {
   const lines = summary.replace(/\r/g, '').split('\n');
   const blocks: ParsedBlock[] = [];
   let paragraphBuffer: string[] = [];

@@ -271,6 +271,9 @@
       "advanced": "高级选项"
     },
     "display": {
+      "homeStyle": "首页皮肤",
+      "newspaper": "报纸版",
+      "classic": "经典版",
       "count": "每个平台显示新闻数量",
       "unit": "条",
       "hint": "设置每个平台卡片中显示的热点新闻数量",
@@ -526,17 +529,17 @@
       "improvement": "优化"
     },
     "features": {
-      "finance": {
-        "title": "新增财经平台",
-        "description": "新增新浪财经、东方财富、雪球、财联社等4个财经资讯平台"
+      "homeStyle": {
+        "title": "双首页皮肤",
+        "description": "新增报纸版首页，可在设置中切换报纸版和经典版。"
       },
-      "selection": {
-        "title": "平台选择优化",
-        "description": "修复了平台选择限制问题，现在可以正确选择最多9个平台"
+      "settings": {
+        "title": "设置弹窗适配",
+        "description": "报纸版采用与首页一致的设置弹窗，两种皮肤共享设置。"
       },
-      "experience": {
-        "title": "用户体验提升",
-        "description": "优化了设置界面的交互体验和视觉反馈"
+      "refresh": {
+        "title": "刷新体验优化",
+        "description": "刷新时先读取已保存的首页皮肤，避免页面闪切。"
       }
     }
   },

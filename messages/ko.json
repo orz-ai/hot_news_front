@@ -271,6 +271,9 @@
       "advanced": "고급"
     },
     "display": {
+      "homeStyle": "홈 화면 스타일",
+      "newspaper": "신문",
+      "classic": "클래식",
       "count": "플랫폼별 뉴스 표시 개수",
       "unit": "개",
       "hint": "각 플랫폼 카드에 표시할 트렌드 뉴스 수를 설정합니다",
@@ -614,17 +617,17 @@
       "improvement": "Improvement"
     },
     "features": {
-      "finance": {
-        "title": "New finance platforms",
-        "description": "Added 4 finance information platforms including Sina Finance, Eastmoney, Xueqiu and CLS"
+      "homeStyle": {
+        "title": "두 가지 홈 화면",
+        "description": "설정에서 신문형과 클래식 홈 화면을 선택할 수 있습니다."
       },
-      "selection": {
-        "title": "Platform selection improvements",
-        "description": "Fixed the platform selection limit so you can now correctly choose up to 9 platforms"
+      "settings": {
+        "title": "설정 창 디자인",
+        "description": "신문형에 맞는 설정 창을 추가했으며 설정은 두 화면에서 공유됩니다."
       },
-      "experience": {
-        "title": "Better user experience",
-        "description": "Improved interaction and visual feedback in the settings panel"
+      "refresh": {
+        "title": "새로고침 개선",
+        "description": "저장된 홈 화면을 먼저 불러와 화면이 바뀌는 현상을 줄였습니다."
       }
     }
   },

@@ -8,12 +8,14 @@ import { PlatformType } from "../types";
 import { usePlatformI18n } from "@/lib/platform-i18n";
 import LanguageSwitcher from './LanguageSwitcher';
 import PlatformIcon from './PlatformIcon';
+import styles from './SettingsModal.module.css';
 
 interface SettingsModalProps {
     isOpen: boolean;
     onClose: () => void;
     settings: UserSettings;
     onSettingsChange: (settings: UserSettings) => void;
+    theme?: "classic" | "newspaper";
 }
 
 export interface UserSettings {
@@ -23,6 +25,7 @@ export interface UserSettings {
     autoRefresh: boolean;
     showHotSummary: boolean;
     darkMode: boolean;
+    homeStyle: "newspaper" | "classic";
 }
 
 const DEFAULT_SETTINGS: UserSettings = {
@@ -32,9 +35,10 @@ const DEFAULT_SETTINGS: UserSettings = {
     autoRefresh: true,
     showHotSummary: true,
     darkMode: false,
+    homeStyle: "newspaper",
 };
 
-export default function SettingsModal({ isOpen, onClose, settings, onSettingsChange }: SettingsModalProps) {
+export default function SettingsModal({ isOpen, onClose, settings, onSettingsChange, theme = "classic" }: SettingsModalProps) {
     const [localSettings, setLocalSettings] = useState<UserSettings>(settings);
     const [activeTab, setActiveTab] = useState<'platforms' | 'display' | 'language' | 'advanced'>('platforms');
     const [draggedItem, setDraggedItem] = useState<PlatformType | null>(null);
@@ -139,19 +143,21 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
                         className="fixed inset-0 z-50 flex items-center justify-center p-4"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-4xl h-[600px] overflow-hidden flex flex-col">
-                            <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                        <div role="dialog" aria-modal="true" aria-labelledby="settings-title" className={`bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-4xl h-[600px] overflow-hidden flex flex-col ${theme === "newspaper" ? styles.newspaper : ""}`}>
+                            <div className={`flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700 ${theme === "newspaper" ? styles.heading : ""}`}>
                                 <div>
-                                    <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('title')}</h2>
+                                    <h2 id="settings-title" className="text-xl font-bold text-gray-900 dark:text-white">{t('title')}</h2>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">{t('subtitle')}</p>
                                 </div>
-                                <button onClick={onClose} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">×</button>
+                                <button type="button" onClick={onClose} aria-label={t("footer.cancel")} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">×</button>
                             </div>
 
-                            <div className="flex border-b border-gray-200 dark:border-gray-700">
+                            <div className={`flex border-b border-gray-200 dark:border-gray-700 ${theme === "newspaper" ? styles.tabs : ""}`}>
                                 {tabs.map((tab) => (
                                     <button
                                         key={tab.id}
+                                        type="button"
+                                        aria-pressed={activeTab === tab.id}
                                         onClick={() => setActiveTab(tab.id)}
                                         className={`flex items-center gap-2 px-6 py-4 font-medium transition-colors ${activeTab === tab.id
                                             ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400'
@@ -163,9 +169,22 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
                                 ))}
                             </div>
 
-                            <div className="flex-1 p-6 overflow-y-auto">
+                            <div className={`flex-1 p-6 overflow-y-auto ${theme === "newspaper" ? styles.content : ""}`}>
                                 {activeTab === 'display' && (
                                     <div className="space-y-6">
+                                        <fieldset>
+                                            <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{t('display.homeStyle')}</legend>
+                                            <div className="flex flex-wrap gap-4">
+                                                <label className="flex items-center gap-2 cursor-pointer">
+                                                    <input type="radio" name="homeStyle" value="newspaper" checked={localSettings.homeStyle === "newspaper"} onChange={() => setLocalSettings({ ...localSettings, homeStyle: "newspaper" })} />
+                                                    <span className="text-sm text-gray-700 dark:text-gray-300">{t('display.newspaper')}</span>
+                                                </label>
+                                                <label className="flex items-center gap-2 cursor-pointer">
+                                                    <input type="radio" name="homeStyle" value="classic" checked={localSettings.homeStyle === "classic"} onChange={() => setLocalSettings({ ...localSettings, homeStyle: "classic" })} />
+                                                    <span className="text-sm text-gray-700 dark:text-gray-300">{t('display.classic')}</span>
+                                                </label>
+                                            </div>
+                                        </fieldset>
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">{t('display.count')}</label>
                                             <div className="flex items-center gap-4">
@@ -267,9 +286,7 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
                                         <div>
                                             <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">{t('language.title')}</h3>
                                             <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{t('language.hint')}</p>
-                                            <div className="inline-flex items-center rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60 px-4 py-3">
-                                                <LanguageSwitcher />
-                                            </div>
+                                            <LanguageSwitcher theme={theme} />
                                         </div>
                                     </div>
                                 )}
@@ -298,11 +315,11 @@ export default function SettingsModal({ isOpen, onClose, settings, onSettingsCha
                                 )}
                             </div>
 
-                            <div className="flex items-center justify-between p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-750">
+                            <div className={`flex items-center justify-between p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-750 ${theme === "newspaper" ? styles.footer : ""}`}>
                                 <div className="text-sm text-gray-500 dark:text-gray-400">{t('footer.hint')}</div>
                                 <div className="flex gap-3">
                                     <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">{t('footer.cancel')}</button>
-                                    <button onClick={handleSave} className="px-6 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-lg transition-all transform hover:scale-105">{t('footer.save')}</button>
+                                    <button onClick={handleSave} className={`${theme === "newspaper" ? styles.save : ""} px-6 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-lg transition-all transform hover:scale-105`}>{t('footer.save')}</button>
                                 </div>
                             </div>
                         </div>

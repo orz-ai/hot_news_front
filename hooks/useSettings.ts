@@ -6,6 +6,7 @@ import { PlatformType } from "../types";
 import { PLATFORMS } from "../constants/platforms";
 
 const STORAGE_KEY = "hot_news_user_settings";
+const SETTINGS_EVENT = "hot-news-settings-change";
 
 const DEFAULT_SETTINGS: UserSettings = {
   newsDisplayCount: 10,
@@ -14,6 +15,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   autoRefresh: true,
   showHotSummary: true,
   darkMode: false,
+  homeStyle: "newspaper",
 };
 
 export function useSettings() {
@@ -30,6 +32,7 @@ export function useSettings() {
         const mergedSettings = {
           ...DEFAULT_SETTINGS,
           ...parsedSettings,
+          homeStyle: parsedSettings.homeStyle === "classic" ? "classic" : "newspaper",
           // 确保平台列表是最新的，并且featuredPlatforms中的平台都在platformOrder中
           platformOrder: DEFAULT_SETTINGS.platformOrder,
           featuredPlatforms: (parsedSettings.featuredPlatforms || []).filter((platform: string) =>
@@ -46,11 +49,38 @@ export function useSettings() {
     }
   }, []);
 
+  useEffect(() => {
+    const syncSettings = (event: Event) => {
+      const next = (event as CustomEvent<UserSettings>).detail;
+      if (next) setSettings(next);
+    };
+    const syncStorage = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY) return;
+      try {
+        const stored = event.newValue ? JSON.parse(event.newValue) : {};
+        setSettings({
+          ...DEFAULT_SETTINGS,
+          ...stored,
+          homeStyle: stored.homeStyle === "classic" ? "classic" : "newspaper",
+        });
+      } catch (error) {
+        console.error("Failed to sync settings:", error);
+      }
+    };
+    window.addEventListener(SETTINGS_EVENT, syncSettings);
+    window.addEventListener("storage", syncStorage);
+    return () => {
+      window.removeEventListener(SETTINGS_EVENT, syncSettings);
+      window.removeEventListener("storage", syncStorage);
+    };
+  }, []);
+
   // 保存设置到本地存储
   const saveSettings = (newSettings: UserSettings) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(newSettings));
       setSettings(newSettings);
+      window.dispatchEvent(new CustomEvent(SETTINGS_EVENT, { detail: newSettings }));
 
       // 如果深色模式设置发生变化，立即应用
       if (newSettings.darkMode !== settings.darkMode) {
@@ -75,6 +105,7 @@ export function useSettings() {
     try {
       localStorage.removeItem(STORAGE_KEY);
       setSettings(DEFAULT_SETTINGS);
+      window.dispatchEvent(new CustomEvent(SETTINGS_EVENT, { detail: DEFAULT_SETTINGS }));
       applyDarkMode(DEFAULT_SETTINGS.darkMode);
     } catch (error) {
       console.error("Failed to reset settings:", error);
