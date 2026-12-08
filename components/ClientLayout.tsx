@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Header from './Header';
 import Footer from './Footer';
 import SettingsModal from './SettingsModal';
@@ -11,8 +12,11 @@ interface ClientLayoutProps {
 }
 
 export default function ClientLayout({ children }: ClientLayoutProps) {
+  const pathname = usePathname();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { settings, saveSettings } = useSettings();
+
+  if (pathname === '/') return <>{children}</>;
 
   return (
     <>

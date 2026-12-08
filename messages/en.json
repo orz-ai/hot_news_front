@@ -271,6 +271,9 @@
       "advanced": "Advanced"
     },
     "display": {
+      "homeStyle": "Homepage style",
+      "newspaper": "Newspaper",
+      "classic": "Classic",
       "count": "News items per platform",
       "unit": "items",
       "hint": "Set how many trending news items each platform card shows",
@@ -526,17 +529,17 @@
       "improvement": "Improvement"
     },
     "features": {
-      "finance": {
-        "title": "New finance platforms",
-        "description": "Added 4 finance information platforms including Sina Finance, Eastmoney, Xueqiu and CLS"
+      "homeStyle": {
+        "title": "Two homepage styles",
+        "description": "Choose between the new newspaper homepage and the classic homepage in settings."
       },
-      "selection": {
-        "title": "Platform selection improvements",
-        "description": "Fixed the platform selection limit so you can now correctly choose up to 9 platforms"
+      "settings": {
+        "title": "Matching settings dialog",
+        "description": "The newspaper style has its own matching settings dialog; both styles share your preferences."
       },
-      "experience": {
-        "title": "Better user experience",
-        "description": "Improved interaction and visual feedback in the settings panel"
+      "refresh": {
+        "title": "Smoother refresh",
+        "description": "Your saved homepage style loads before the page appears, avoiding a visible switch."
       }
     }
   },

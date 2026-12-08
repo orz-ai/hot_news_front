@@ -1,0 +1,134 @@
+.newspaper {
+  --modal-ink: #252320;
+  --modal-muted: #68635d;
+  --modal-rule: #aaa69e;
+  --modal-red: #983d3a;
+  --modal-field: rgba(255, 255, 255, .34);
+  display: grid !important;
+  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 790px);
+  height: min(600px, calc(100dvh - 32px));
+  border: 1px solid #77736d;
+  border-radius: 0;
+  color: var(--modal-ink);
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  background-color: #e6e5e1;
+  background-image: linear-gradient(rgba(230, 229, 225, .38), rgba(230, 229, 225, .38)), url("/newsprint-paper.webp");
+  background-size: auto, 960px auto;
+  box-shadow: 0 18px 55px rgba(26, 24, 20, .25);
+}
+:global(.dark) .newspaper {
+  --modal-ink: #ebe6dc;
+  --modal-muted: #c4bdb1;
+  --modal-rule: #746f66;
+  --modal-red: #dc8f87;
+  --modal-field: #413d37;
+  background: #302e2a;
+}
+.heading {
+  grid-column: 1 / -1;
+  padding: 20px 24px 14px;
+  border-bottom: 5px double var(--modal-rule);
+}
+.heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--modal-ink);
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 800;
+}
+.heading h2::before { content: ""; width: 7px; height: 24px; background: #983d3a; }
+.heading p { margin: 3px 0 0 17px; color: var(--modal-muted); }
+.heading button { color: var(--modal-ink); font-size: 26px; line-height: 1; border-radius: 0; }
+.tabs {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 14px 10px;
+  border-right: 1px solid var(--modal-rule);
+  border-bottom: 0;
+}
+.tabs button {
+  position: relative;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--modal-rule);
+  color: var(--modal-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: #983d3a;
+  border-color: #983d3a;
+}
+.content {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  padding: 22px 26px;
+  color: var(--modal-ink);
+}
+.content :is(h3, legend, label span) { color: var(--modal-ink); }
+.content :is(p, [class~="text-gray-500"], [class~="dark:text-gray-400"]) { color: var(--modal-muted); }
+.content :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: #983d3a; }
+.content input[type="number"] {
+  border: 1px solid var(--modal-rule);
+  border-radius: 0;
+  color: var(--modal-ink);
+  background: var(--modal-field);
+}
+.content [draggable] {
+  min-width: 0;
+  border-color: var(--modal-rule);
+  border-radius: 0;
+  color: var(--modal-ink);
+  background: transparent;
+}
+.content [draggable="true"] {
+  border-color: #983d3a;
+  background: rgba(152, 61, 58, .1);
+}
+.content [draggable] span { overflow-wrap: anywhere; }
+.content :is(button, select):focus-visible,
+.tabs button:focus-visible,
+.heading button:focus-visible,
+.footer button:focus-visible { outline: 2px solid #983d3a; outline-offset: 2px; }
+.footer {
+  grid-column: 1 / -1;
+  padding: 14px 24px;
+  border-top: 4px double var(--modal-rule);
+  background: transparent;
+}
+.footer > div:first-child { color: var(--modal-muted); }
+.footer button { border-radius: 0; }
+.save {
+  color: #fff;
+  background: #983d3a;
+  background-image: none !important;
+  border: 1px solid #983d3a;
+  transform: none;
+}
+.save:hover { color: #fff; background: #792f2d; transform: none; }
+@media (max-width: 600px) {
+  .newspaper { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .heading { padding: 14px 16px 10px; }
+  .heading h2 { font-size: 21px; }
+  .tabs { grid-column: 1; grid-row: 2; flex-direction: row; overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--modal-rule); }
+  .tabs button { flex: 1 0 auto; width: auto; padding: 9px 12px; text-align: center; }
+  .content { grid-column: 1; grid-row: 3; padding: 16px; }
+  .content [class~="grid-cols-3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer { padding: 12px 16px; gap: 10px; }
+  .footer > div:first-child { font-size: 12px; }
+}
+
+.newspaper .heading h2, .newspaper .content :is(h3, legend, label span) { color: var(--modal-ink); }
+.newspaper .tabs button[aria-pressed="true"] { color: #fff; }
+.newspaper .footer .save { color: #fff; }

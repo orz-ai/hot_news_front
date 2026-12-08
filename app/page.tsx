@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomeClient from "./HomeClient";
+import HomeStyleSwitcher from "./HomeStyleSwitcher";
 import { PLATFORMS } from "../constants/platforms";
 import { getHotSummary, getMultiPlatformData } from "../lib/server-api";
 
@@ -48,7 +48,7 @@ export default async function HomePage() {
           __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <HomeClient
+      <HomeStyleSwitcher
         initialTrendingData={initialTrendingData}
         initialSummary={initialSummary}
       />

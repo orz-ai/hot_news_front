@@ -1,0 +1,17 @@
+.switcher { position: relative; width: 160px; font-size: 14px; color: #374151; }
+.switcher summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 9px 12px; cursor: pointer; list-style: none; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+.switcher summary::-webkit-details-marker { display: none; }
+.switcher summary:focus-visible, .switcher button:focus-visible { outline: 2px solid #9b3b3a; outline-offset: 2px; }
+.arrow { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.switcher[open] .arrow { transform: rotate(225deg) translate(-2px, -1px); }
+.menu { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0; padding: 4px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; box-shadow: 0 5px 16px #0002; }
+.menu button { display: flex; width: 100%; justify-content: space-between; padding: 7px 8px; border: 0; border-radius: 3px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.menu button:hover, .menu .selected { background: #f3f4f6; }
+.newspaper { color: #292622; }
+.newspaper summary { border-color: #a8a29a; border-radius: 0; background: transparent; }
+.newspaper .menu { border-color: #a8a29a; border-radius: 0; background: #eeeae3; box-shadow: 2px 3px 0 #29262224; }
+.newspaper .menu button { border-radius: 0; }
+.newspaper .menu button:hover, .newspaper .menu .selected { background: #ded6cb; color: #963c3b; }
+:global(.dark) .switcher:not(.newspaper) { color: #e5e7eb; }
+:global(.dark) .switcher:not(.newspaper) summary, :global(.dark) .switcher:not(.newspaper) .menu { background: #1f2937; border-color: #4b5563; }
+:global(.dark) .switcher:not(.newspaper) .menu button:hover, :global(.dark) .switcher:not(.newspaper) .menu .selected { background: #374151; }

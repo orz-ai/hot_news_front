@@ -271,6 +271,9 @@
       "advanced": "詳細"
     },
     "display": {
+      "homeStyle": "ホーム画面のスタイル",
+      "newspaper": "新聞",
+      "classic": "クラシック",
       "count": "各プラットフォームの表示件数",
       "unit": "件",
       "hint": "各プラットフォームカードに表示するトレンドニュース件数を設定します",
@@ -614,17 +617,17 @@
       "improvement": "Improvement"
     },
     "features": {
-      "finance": {
-        "title": "New finance platforms",
-        "description": "Added 4 finance information platforms including Sina Finance, Eastmoney, Xueqiu and CLS"
+      "homeStyle": {
+        "title": "2種類のホーム画面",
+        "description": "設定から新聞版とクラシック版を切り替えられます。"
       },
-      "selection": {
-        "title": "Platform selection improvements",
-        "description": "Fixed the platform selection limit so you can now correctly choose up to 9 platforms"
+      "settings": {
+        "title": "設定画面のデザイン",
+        "description": "新聞版に合わせた設定画面を追加し、設定は両方で共有します。"
       },
-      "experience": {
-        "title": "Better user experience",
-        "description": "Improved interaction and visual feedback in the settings panel"
+      "refresh": {
+        "title": "更新時の表示を改善",
+        "description": "保存したスタイルを読み込んでから表示し、切り替わりを防ぎます。"
       }
     }
   },

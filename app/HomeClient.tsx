@@ -20,8 +20,6 @@ import TopicHeatVisualization from "../components/TopicHeatVisualization";
 import TrendVisualization from "../components/TrendVisualization";
 import TrendPrediction from "../components/TrendPrediction";
 import { useSettings } from "../hooks/useSettings";
-import { useVersionUpdate } from "../hooks/useVersionUpdate";
-import VersionUpdateModal from "../components/VersionUpdateModal";
 import { fetchAnalysisData, fetchCrossPlatformData, fetchMultiPlatformData, fetchPlatformComparisonData } from "../utils/api";
 import { CommonTopic, HotKeyword, HotSummaryResponse, PlatformRanking, PlatformType, RelatedTopicGroup, TimeDistribution, TopicDistribution, TrendingItem as TrendingItemType } from "../types";
 import HeroSwiper from "@/components/HeroSwiper";
@@ -69,7 +67,6 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
   const common = useTranslations('common');
   const locale = useLocale();
   const { settings, getFeaturedPlatforms } = useSettings();
-  const { showVersionModal, currentVersion, handleCloseVersionModal } = useVersionUpdate();
   const { translatedPlatforms, getPlatformInfoByCode } = usePlatformI18n();
 
   const [trendingData, setTrendingData] = useState<Record<PlatformType, TrendingItemType[]>>(initialTrendingData as Record<PlatformType, TrendingItemType[]>);
@@ -812,7 +809,6 @@ export default function HomeClient({ initialTrendingData = {}, initialSummary = 
         )}
       </AnimatePresence>
 
-      <VersionUpdateModal isOpen={showVersionModal} onClose={handleCloseVersionModal} version={currentVersion} />
     </>
   );
 }
