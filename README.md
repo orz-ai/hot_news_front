@@ -1,163 +1,165 @@
-后端项目戳这里：[热点速览](https://github.com/orz-ai/hot_news)
+<div align="center">
 
-线上地址：[热点速览](https://news.orz.ai/)
+<pre>
+  _   _  ___ _____   _   _ _______        ______
+ | | | |/ _ \_   _| | \ | | ____\ \      / / ___|
+ | |_| | | | || |   |  \| |  _|  \ \ /\ / /\___ \
+ |  _  | |_| || |   | |\  | |___  \ V  V /  ___) |
+ |_| |_|\___/ |_|   |_| \_|_____|  \_/\_/  |____/
+</pre>
 
-中文文档 | [English](README_EN.md)
+**跨平台热点，用你喜欢的方式阅读。**
 
-# 热点速览 - 全网热点聚合平台
+[![Stars](https://img.shields.io/github/stars/orz-ai/hot_news_front?style=flat-square&label=stars&color=f97316)](https://github.com/orz-ai/hot_news_front/stargazers) [![Last commit](https://img.shields.io/github/last-commit/orz-ai/hot_news_front?style=flat-square&label=last%20commit&color=fb7185)](https://github.com/orz-ai/hot_news_front/commits/main) [![Next.js](https://img.shields.io/badge/Next.js-13-111827?style=flat-square)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-enabled-2563eb?style=flat-square)](https://www.typescriptlang.org/) [![API](https://img.shields.io/badge/API-Hot%20News-0f766e?style=flat-square)](https://github.com/orz-ai/hot_news)
 
-热点速览是一个使用 Next.js, TypeScript, Tailwind CSS 和 Framer Motion 构建的现代化热点内容聚合平台。它汇聚了来自 68 个主流平台的热门内容，包括社交媒体、新闻资讯、技术社区、视频平台等多种类型，让用户能够快速了解全网热点。
-![热点速览](https://orz.ai/wp-content/uploads/2025/09/1759164896-Snipaste_2025-09-30_00-54-07.png)
+[简体中文](README.md) / [English](README_EN.md)
 
-## 主要特性
+[在线体验](https://news.orz.ai/) · [后端项目](https://github.com/orz-ai/hot_news) · [API 文档](https://news.orz.ai/api/v1/docs)
 
-- **多平台支持**：支持 68 个主流平台，包括百度、微博、知乎、B站等
-- **实时更新**：每 30 分钟自动更新所有平台的热点数据
-- **响应式设计**：完美适配桌面端和移动端
-- **丰富动效**：使用 Framer Motion 提供流畅的页面过渡和动画效果
-- **暗色模式**：支持明暗主题切换，保护眼睛健康
-- **性能优化**：使用 Next.js 的最佳实践，确保页面加载速度和性能
+[功能一览](#功能一览) · [快速开始](#快速开始) · [环境变量](#环境变量) · [支持的平台](#支持的平台)
 
-## 支持的平台
+</div>
 
-| 平台代码 | 平台名称        | 内容类型                 |
-| -------- | --------------- | ------------------------ |
-| baidu    | 百度热搜        | 社会热点、娱乐、事件     |
-| shaoshupai | 少数派        | 科技、数码、生活方式     |
-| weibo    | 微博热搜        | 社交媒体热点、娱乐、事件 |
-| zhihu    | 知乎热榜        | 问答、深度内容、社会热点 |
-| 36kr     | 36氪            | 科技创业、商业资讯       |
-| 52pojie  | 吾爱破解        | 技术、软件、安全         |
-| bilibili | 哔哩哔哩        | 视频、动漫、游戏、生活   |
-| douban   | 豆瓣            | 书影音、文化、讨论       |
-| hupu     | 虎扑            | 体育、游戏、数码         |
-| tieba    | 百度贴吧        | 兴趣社区、话题讨论       |
-| juejin   | 掘金            | 编程、技术文章           |
-| douyin   | 抖音            | 短视频热点、娱乐         |
-| v2ex     | V2EX            | 技术、编程、创意         |
-| jinritoutiao | 今日头条    | 新闻、热点事件           |
-| tenxunwang | 腾讯网        | 综合新闻、娱乐、科技     |
-| stackoverflow | Stack Overflow | 编程问答、技术讨论   |
-| github   | GitHub Trending | 开源项目、编程语言       |
-| hackernews | Hacker News   | 科技新闻、创业、编程     |
-| sina_finance | 新浪财经    | 财经新闻、股市资讯       |
-| eastmoney | 东方财富       | 财经资讯、投资理财       |
-| xueqiu   | 雪球            | 股票投资、财经社区       |
-| cls      | 财联社          | 财经快讯、市场动态       |
-| devto    | DEV Community   | 技术文章、编程           |
-| lobsters | Lobsters        | 技术新闻、开发者讨论     |
-| mastodon | Mastodon Trends | 社交热点、网络讨论       |
-| jinse    | 金色财经        | 财经资讯、市场快讯       |
-| ithome   | IT之家          | 科技新闻、数码资讯       |
-| thepaper | 澎湃新闻        | 新闻、社会热点           |
-| jin10    | 金十数据        | 财经快讯、市场动态       |
-| wallstreetcn | 华尔街见闻  | 财经新闻、市场分析       |
-| solidot  | Solidot         | 科技新闻、开源资讯       |
-| linuxdo  | LinuxDo         | 技术讨论、编程           |
-| hellogithub | HelloGitHub  | 开源项目、编程           |
-| nowcoder | 牛客            | 编程问答、技术讨论       |
-| sina     | 新浪热榜        | 新闻、社会热点、事件     |
-| netease  | 网易新闻        | 新闻、热点事件、娱乐     |
-| kuaishou | 快手热榜        | 短视频热点、娱乐         |
-| guokr    | 果壳            | 科技、科学、深度内容     |
-| ifeng    | 凤凰网          | 新闻、热点事件           |
-| cctv     | 央视新闻        | 新闻、热点事件           |
-| sohu     | 搜狐新闻        | 新闻、娱乐、体育         |
-| people   | 人民网          | 新闻、热点事件           |
-| xinhua   | 新华网          | 新闻、热点事件           |
-| 21jingji | 21财经          | 财经新闻、市场动态       |
-| chinanews | 中国新闻网     | 新闻、热点事件           |
-| yicai    | 第一财经        | 财经新闻、商业资讯       |
-| huxiu    | 虎嗅            | 商业、科技、深度内容     |
-| ifanr    | 爱范儿          | 科技、数码、生活方式     |
-| jiemian  | 界面新闻        | 商业新闻、热点事件       |
-| bbc_zh   | BBC 中文        | 国际新闻、热点事件       |
-| smzdm    | 什么值得买      | 优惠好价、生活方式、数码资讯 |
-| qqmusic  | QQ 音乐热歌榜   | 音乐、娱乐               |
-| steam    | Steam 热销榜    | 游戏                     |
-| taptap   | TapTap 热门游戏 | 游戏                     |
-| iqiyi    | 爱奇艺热播榜    | 视频、娱乐               |
-| producthunt | Product Hunt | 创业、科技               |
-| huggingface | Hugging Face | AI 模型、开源项目、科技资讯 |
-| woshipm | 人人都是产品经理 | 产品管理、运营、商业深度内容 |
-| autohome | 汽车之家精选 | 汽车论坛精选、购车与用车内容 |
-| dongchedi | 懂车帝文章排行 | 汽车资讯、车型与行业热点 |
-| aihot | AIHOT | AI 模型、产品、行业、论文与观点精选 |
-| csdn | CSDN 博客热榜 | 技术文章、开发者博客 |
-| oschina | 开源中国资讯 | 开源技术、软件更新、开发者动态 |
-| xianzhi | 先知社区 | 网络安全、漏洞分析与安全研究 |
-| anquanke | 安全客 | 安全资讯、技术研究与行业动态 |
-| freebuf | FreeBuf | 网络安全、技术资讯与安全社区 |
-| secpulse | 安全脉搏 | 安全研究、威胁情报与安全社区 |
-| bing | 必应热点 | 热门资讯、趋势与综合新闻 |
+---
 
-## 技术栈
+热点速览是 Hot News 的 Web 前端，聚合新闻、社交、科技、财经与开发者社区的热门内容。数据由[后端服务](https://github.com/orz-ai/hot_news)提供，默认爬取间隔为 30 分钟；实际更新取决于各平台的爬取情况。
 
-- [Next.js](https://nextjs.org/) - React 框架，提供服务端渲染和静态生成
-- [TypeScript](https://www.typescriptlang.org/) - 类型安全的 JavaScript 超集
-- [Tailwind CSS](https://tailwindcss.com/) - 实用性优先的 CSS 框架
-- [Framer Motion](https://www.framer.com/motion/) - 强大的动画库
-- [Axios](https://axios-http.com/) - 基于 Promise 的 HTTP 客户端
-- [Headless UI](https://headlessui.dev/) - 无样式的 UI 组件库
+![热点速览页面](<https://orz.ai/wp-content/uploads/2025/09/1759164896-Snipaste_2025-09-30_00-54-07.png>)
+
+## 功能一览
+
+| | |
+| --- | --- |
+| **[01] 聚合阅读**<br>浏览 68 个已接入平台的热榜，支持平台详情与全部平台视图。 | **[02] 历史回看**<br>按日期、平台和关键词筛选历史热点。 |
+| **[03] 个性化界面**<br>切换报纸或经典首页、明暗模式，并设置常用平台。 | **[04] 多语言与分析**<br>支持六种界面语言，展示后端提供的分析和热点总结。 |
+
+```text
+  NEWS SOURCES  -->  HOT NEWS API  -->  NEXT.JS FRONTEND
+                                         |
+                              BROWSE / HISTORY / SETTINGS
+```
 
 ## 快速开始
 
-1. 克隆仓库
+准备 Node.js 18 或更新版本和 npm。后端可以使用默认的线上服务，也可以[自行部署](https://github.com/orz-ai/hot_news#docker-部署)。
 
-```bash
+```sh
 git clone https://github.com/orz-ai/hot_news_front.git
 cd hot_news_front
-```
-
-2. 安装依赖
-
-```bash
-npm install
-# 或
-yarn install
-```
-
-3. 配置环境变量
-
-```bash
-# 复制环境变量示例文件
-cp .env.example .env.local
-
-# 根据需要编辑 .env.local 文件
-```
-
-4. 启动开发服务器
-
-```bash
+npm ci
 npm run dev
-# 或
-yarn dev
 ```
 
-5. 在浏览器中打开 [http://localhost:3000](http://localhost:3000)
+打开 [http://localhost:3001](http://localhost:3001)。项目的开发与生产启动脚本均使用端口 `3001`。
+
+```sh
+npm run build
+npm run start
+```
 
 ## 环境变量
 
-项目使用以下环境变量：
+如需修改默认后端，在项目根目录自行创建 `.env.local`：
 
-| 变量名                   | 描述               | 默认值                                   |
-| ------------------------ | ------------------ |---------------------------------------|
-| NEXT_PUBLIC_API_BASE_URL | API 服务的基础 URL | https://news.orz.ai/api/v1/dailynews/ |
-
-## API 使用
-
-热点速览还提供了 API 服务，允许开发者获取各平台的热点数据。
-
-```shell
-GET https://news.orz.ai/api/v1/dailynews/?platform=baidu
+```dotenv
+NEXT_PUBLIC_API_BASE_URL=https://news.orz.ai/api/v1/dailynews/
 ```
 
-详细的 API 文档请参考[此处](#)。
+| 变量 | 作用 | 默认值 |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | 浏览器和服务端请求使用的 API 基础地址 | `https://news.orz.ai/api/v1/dailynews/` |
+| `SERVER_API_BASE_URL` | 可选的服务端 API 地址，优先于公开地址 | 未设置 |
+| `NEXT_PUBLIC_GA_ID` | 可选的 Google Analytics 标识 | 未设置 |
 
-## 贡献指南
+API 地址应指向后端的 `/api/v1/dailynews/` 路径。如果服务端与浏览器使用不同地址，需要分别配置 `SERVER_API_BASE_URL` 和 `NEXT_PUBLIC_API_BASE_URL`；浏览器访问的地址还需允许相应跨域请求。
 
-欢迎提交 Pull Request 和 Issue。
+## 技术栈
 
-## 许可证
+[Next.js](https://nextjs.org/) · [React](https://react.dev/) · [TypeScript](https://www.typescriptlang.org/) · [Tailwind CSS](https://tailwindcss.com/) · [Framer Motion](https://www.framer.com/motion/)
 
-本项目采用 MIT 许可证。详见 [LICENSE](LICENSE) 文件。
+## 支持的平台
+
+✅ 表示前端已接入该平台，不代表上游服务实时可用。
+
+<details>
+<summary>展开查看全部平台及代码</summary>
+
+| 平台代码 | 平台名称        | 内容类型                 | 状态 |
+| -------- | --------------- | ------------------------ | --- |
+| baidu    | 百度热搜        | 社会热点、娱乐、事件     | ✅ |
+| shaoshupai | 少数派        | 科技、数码、生活方式     | ✅ |
+| weibo    | 微博热搜        | 社交媒体热点、娱乐、事件 | ✅ |
+| zhihu    | 知乎热榜        | 问答、深度内容、社会热点 | ✅ |
+| 36kr     | 36氪            | 科技创业、商业资讯       | ✅ |
+| 52pojie  | 吾爱破解        | 技术、软件、安全         | ✅ |
+| bilibili | 哔哩哔哩        | 视频、动漫、游戏、生活   | ✅ |
+| douban   | 豆瓣            | 书影音、文化、讨论       | ✅ |
+| hupu     | 虎扑            | 体育、游戏、数码         | ✅ |
+| tieba    | 百度贴吧        | 兴趣社区、话题讨论       | ✅ |
+| juejin   | 掘金            | 编程、技术文章           | ✅ |
+| douyin   | 抖音            | 短视频热点、娱乐         | ✅ |
+| v2ex     | V2EX            | 技术、编程、创意         | ✅ |
+| jinritoutiao | 今日头条    | 新闻、热点事件           | ✅ |
+| tenxunwang | 腾讯网        | 综合新闻、娱乐、科技     | ✅ |
+| stackoverflow | Stack Overflow | 编程问答、技术讨论   | ✅ |
+| github   | GitHub Trending | 开源项目、编程语言       | ✅ |
+| hackernews | Hacker News   | 科技新闻、创业、编程     | ✅ |
+| sina_finance | 新浪财经    | 财经新闻、股市资讯       | ✅ |
+| eastmoney | 东方财富       | 财经资讯、投资理财       | ✅ |
+| xueqiu   | 雪球            | 股票投资、财经社区       | ✅ |
+| cls      | 财联社          | 财经快讯、市场动态       | ✅ |
+| devto    | DEV Community   | 技术文章、编程           | ✅ |
+| lobsters | Lobsters        | 技术新闻、开发者讨论     | ✅ |
+| mastodon | Mastodon Trends | 社交热点、网络讨论       | ✅ |
+| jinse    | 金色财经        | 财经资讯、市场快讯       | ✅ |
+| ithome   | IT之家          | 科技新闻、数码资讯       | ✅ |
+| thepaper | 澎湃新闻        | 新闻、社会热点           | ✅ |
+| jin10    | 金十数据        | 财经快讯、市场动态       | ✅ |
+| wallstreetcn | 华尔街见闻  | 财经新闻、市场分析       | ✅ |
+| solidot  | Solidot         | 科技新闻、开源资讯       | ✅ |
+| linuxdo  | LinuxDo         | 技术讨论、编程           | ✅ |
+| hellogithub | HelloGitHub  | 开源项目、编程           | ✅ |
+| nowcoder | 牛客            | 编程问答、技术讨论       | ✅ |
+| sina     | 新浪热榜        | 新闻、社会热点、事件     | ✅ |
+| netease  | 网易新闻        | 新闻、热点事件、娱乐     | ✅ |
+| kuaishou | 快手热榜        | 短视频热点、娱乐         | ✅ |
+| guokr    | 果壳            | 科技、科学、深度内容     | ✅ |
+| ifeng    | 凤凰网          | 新闻、热点事件           | ✅ |
+| cctv     | 央视新闻        | 新闻、热点事件           | ✅ |
+| sohu     | 搜狐新闻        | 新闻、娱乐、体育         | ✅ |
+| people   | 人民网          | 新闻、热点事件           | ✅ |
+| xinhua   | 新华网          | 新闻、热点事件           | ✅ |
+| 21jingji | 21财经          | 财经新闻、市场动态       | ✅ |
+| chinanews | 中国新闻网     | 新闻、热点事件           | ✅ |
+| yicai    | 第一财经        | 财经新闻、商业资讯       | ✅ |
+| huxiu    | 虎嗅            | 商业、科技、深度内容     | ✅ |
+| ifanr    | 爱范儿          | 科技、数码、生活方式     | ✅ |
+| jiemian  | 界面新闻        | 商业新闻、热点事件       | ✅ |
+| bbc_zh   | BBC 中文        | 国际新闻、热点事件       | ✅ |
+| smzdm    | 什么值得买      | 优惠好价、生活方式、数码资讯 | ✅ |
+| qqmusic  | QQ 音乐热歌榜   | 音乐、娱乐               | ✅ |
+| steam    | Steam 热销榜    | 游戏                     | ✅ |
+| taptap   | TapTap 热门游戏 | 游戏                     | ✅ |
+| iqiyi    | 爱奇艺热播榜    | 视频、娱乐               | ✅ |
+| producthunt | Product Hunt | 创业、科技               | ✅ |
+| huggingface | Hugging Face | AI 模型、开源项目、科技资讯 | ✅ |
+| woshipm | 人人都是产品经理 | 产品管理、运营、商业深度内容 | ✅ |
+| autohome | 汽车之家精选 | 汽车论坛精选、购车与用车内容 | ✅ |
+| dongchedi | 懂车帝文章排行 | 汽车资讯、车型与行业热点 | ✅ |
+| aihot | AIHOT | AI 模型、产品、行业、论文与观点精选 | ✅ |
+| csdn | CSDN 博客热榜 | 技术文章、开发者博客 | ✅ |
+| oschina | 开源中国资讯 | 开源技术、软件更新、开发者动态 | ✅ |
+| xianzhi | 先知社区 | 网络安全、漏洞分析与安全研究 | ✅ |
+| anquanke | 安全客 | 安全资讯、技术研究与行业动态 | ✅ |
+| freebuf | FreeBuf | 网络安全、技术资讯与安全社区 | ✅ |
+| secpulse | 安全脉搏 | 安全研究、威胁情报与安全社区 | ✅ |
+| bing | 必应热点 | 热门资讯、趋势与综合新闻 | ✅ |
+
+</details>
+
+## 相关项目
+
+- [Hot News 后端](https://github.com/orz-ai/hot_news)：采集、存储、REST API 和 MCP 服务。
+- [在线 API 文档](https://news.orz.ai/api/v1/docs)：接口与请求参数。
+
+欢迎通过 Issue 或 Pull Request 参与改进。
