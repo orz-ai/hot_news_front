@@ -65,11 +65,73 @@ npm run start
 NEXT_PUBLIC_API_BASE_URL=https://news.orz.ai/api/v1/dailynews/
 ```
 
-| 变量 | 作用 | 默认值 |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | 浏览器和服务端请求使用的 API 基础地址 | `https://news.orz.ai/api/v1/dailynews/` |
-| `SERVER_API_BASE_URL` | 可选的服务端 API 地址，优先于公开地址 | 未设置 |
-| `NEXT_PUBLIC_GA_ID` | 可选的 Google Analytics 标识 | 未设置 |
+| 变量名                   | 描述                                      | 默认值                                   |
+| ------------------------ | ----------------------------------------- | ---------------------------------------- |
+| NEXT_PUBLIC_API_BASE_URL | 浏览器访问的 API 基础 URL，构建时写入前端 | https://news.orz.ai/api/v1/dailynews/ |
+| SERVER_API_BASE_URL      | Next.js 服务端访问的 API 基础 URL         | https://news.orz.ai/api/v1/dailynews/ |
+| NEXT_PUBLIC_GA_ID        | Google Analytics ID，构建时写入前端       | 空                                       |
+
+## Docker 部署
+
+仓库提供前端 `Dockerfile`、`docker-compose.yml` 和 `docker-compose.release.yml`。镜像采用 Next.js standalone 多阶段构建，使用非 root 用户运行，并通过 `/health` 提供健康检查。
+
+`NEXT_PUBLIC_API_BASE_URL` 会被写入浏览器端代码，修改后需要重新构建镜像。`SERVER_API_BASE_URL` 只供 Next.js 服务端使用，可以在容器启动时修改。容器内的 `localhost` 指向容器自身，因此连接宿主机上的后端时应使用 `host.docker.internal`。
+
+1. 创建环境变量文件：
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. 默认配置会直接使用 `https://news.orz.ai` 的 API。连接自己的后端时，在 `.env` 中设置：
+
+   ```env
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:18080/api/v1/dailynews/
+   SERVER_API_BASE_URL=http://host.docker.internal:18080/api/v1/dailynews/
+   ```
+
+   正式环境部署时，将 `NEXT_PUBLIC_API_BASE_URL` 换成浏览器可以访问的公开域名。
+
+3. 构建并启动：
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. 检查服务：
+
+   ```bash
+   docker compose ps
+   curl http://127.0.0.1:3001/health
+   ```
+
+前端地址为 `http://127.0.0.1:3001`。查看日志使用 `docker compose logs -f frontend`，停止服务使用 `docker compose down`。前端宿主机端口可以通过 `HOTNEWS_FRONTEND_PORT` 修改。
+
+### 发布和使用前端镜像
+
+维护者可以将前端镜像推送到 Docker Hub：
+
+```bash
+docker login
+docker build \
+  --build-arg NEXT_PUBLIC_API_BASE_URL=https://news.orz.ai/api/v1/dailynews/ \
+  -t orzai/hotnews-frontend:1.0.0 \
+  -t orzai/hotnews-frontend:latest \
+  .
+docker push orzai/hotnews-frontend:1.0.0
+docker push orzai/hotnews-frontend:latest
+```
+
+使用者不需要克隆完整源码，只需要 `docker-compose.release.yml` 和 `.env`：
+
+```bash
+cp .env.example .env
+# 根据需要修改 HOTNEWS_FRONTEND_IMAGE、SERVER_API_BASE_URL 和 HOTNEWS_FRONTEND_PORT
+docker compose -f docker-compose.release.yml pull
+docker compose -f docker-compose.release.yml up -d
+```
+
+`docker-compose.release.yml` 只拉取已发布的前端镜像，不会在本地构建源码。浏览器的 API 地址已经在镜像构建时确定，如需更换公开 API 地址，需要使用新的构建参数重新构建并发布镜像。
 
 API 地址应指向后端的 `/api/v1/dailynews/` 路径。如果服务端与浏览器使用不同地址，需要分别配置 `SERVER_API_BASE_URL` 和 `NEXT_PUBLIC_API_BASE_URL`；浏览器访问的地址还需允许相应跨域请求。
 
