@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.env
+.env.*
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+npm-debug.log*
+README.md
+README_EN.md
+docker-compose*.yml

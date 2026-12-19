@@ -141,9 +141,73 @@ yarn dev
 
 The project uses the following environment variables:
 
-| Variable Name            | Description          | Default Value                         |
-| ------------------------ | -------------------- |---------------------------------------|
-| NEXT_PUBLIC_API_BASE_URL | API service base URL | https://news.orz.ai/api/v1/dailynews/ |
+| Variable Name            | Description                                             | Default Value                         |
+| ------------------------ | ------------------------------------------------------- | ------------------------------------- |
+| NEXT_PUBLIC_API_BASE_URL | Browser-facing API URL, embedded during image builds   | https://news.orz.ai/api/v1/dailynews/ |
+| SERVER_API_BASE_URL      | API URL used by the Next.js server at container runtime | https://news.orz.ai/api/v1/dailynews/ |
+| NEXT_PUBLIC_GA_ID        | Google Analytics ID, embedded during image builds       | Empty                                 |
+
+## Docker Deployment
+
+The repository includes a `Dockerfile`, `docker-compose.yml`, and `docker-compose.release.yml`. The image uses a multi-stage Next.js standalone build, runs as a non-root user, and exposes `/health` for container health checks.
+
+`NEXT_PUBLIC_API_BASE_URL` is embedded in the browser bundle, so changing it requires rebuilding the image. `SERVER_API_BASE_URL` is used only by the Next.js server and can be changed when the container starts. Inside a container, `localhost` refers to the container itself; use `host.docker.internal` when connecting to a backend running on the host.
+
+1. Create the environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. The default configuration uses the API at `https://news.orz.ai`. To connect to your own backend, set:
+
+   ```env
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:18080/api/v1/dailynews/
+   SERVER_API_BASE_URL=http://host.docker.internal:18080/api/v1/dailynews/
+   ```
+
+   For production, use the public API domain that browsers can reach for `NEXT_PUBLIC_API_BASE_URL`.
+
+3. Build and start the service:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. Check the service:
+
+   ```bash
+   docker compose ps
+   curl http://127.0.0.1:3001/health
+   ```
+
+The frontend is available at `http://127.0.0.1:3001`. Use `docker compose logs -f frontend` to view logs and `docker compose down` to stop the service. Change the host port with `HOTNEWS_FRONTEND_PORT`.
+
+### Publish and Use the Frontend Image
+
+Maintainers can publish the frontend image to Docker Hub:
+
+```bash
+docker login
+docker build \
+  --build-arg NEXT_PUBLIC_API_BASE_URL=https://news.orz.ai/api/v1/dailynews/ \
+  -t orzai/hotnews-frontend:1.0.0 \
+  -t orzai/hotnews-frontend:latest \
+  .
+docker push orzai/hotnews-frontend:1.0.0
+docker push orzai/hotnews-frontend:latest
+```
+
+Users do not need to clone the full source code. They only need `docker-compose.release.yml` and `.env`:
+
+```bash
+cp .env.example .env
+# Update HOTNEWS_FRONTEND_IMAGE, SERVER_API_BASE_URL, and HOTNEWS_FRONTEND_PORT as needed
+docker compose -f docker-compose.release.yml pull
+docker compose -f docker-compose.release.yml up -d
+```
+
+`docker-compose.release.yml` pulls the published frontend image and does not build source locally. The browser-facing API URL is fixed when the image is built; rebuild and publish the image with new build arguments to change it.
 
 ## API Usage
 

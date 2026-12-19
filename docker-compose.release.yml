@@ -1,0 +1,19 @@
+name: hotnews-front
+
+services:
+  frontend:
+    image: ${HOTNEWS_FRONTEND_IMAGE:?set HOTNEWS_FRONTEND_IMAGE in .env}
+    pull_policy: always
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3001
+      SERVER_API_BASE_URL: ${SERVER_API_BASE_URL:-https://news.orz.ai/api/v1/dailynews/}
+    ports:
+      - "${HOTNEWS_FRONTEND_PORT:-3001}:3001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    stop_grace_period: 15s
